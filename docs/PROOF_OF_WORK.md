@@ -24,25 +24,25 @@ years and hitting the same four walls every time.
 | Count | What it is | Where it is verifiable |
 |---|---|---|
 | 54 | Bounty payout transactions earned for attribution work | Arkham Intel Exchange |
-| 29 | Paid intelligence report sale transactions | Arkham Intel Exchange |
-| 9 | Named marketplace research listings, every one of them sold | Arkham Marketplace |
+| 35 | Paid intelligence report sale transactions | Arkham Intel Exchange |
+| 21 | Named marketplace research listings: 15 sold, 6 currently listed | Arkham Marketplace |
 | 4 | Placements in Solana investigation bounties, including 1st place in Range's money-laundering bounty | Superteam Earn / Redacted Hackathon, Range |
 
-83 transactions tied to real, paid intelligence work, plus named public research
-on money-laundering flows, sniper-wallet clusters, and named-entity attribution.
+89 transactions tied to real, paid intelligence work, plus named public research
+on money-laundering flows, sniper-wallet clusters, named-entity attribution and
+institutional custody (ETFs, ETPs and treasury companies).
 
-The second and third rows overlap by three, and it is worth saying so rather
-than letting a reader add them up wrong. The three most recent sale
-transactions in Appendix B are the settlements for the last three named
-listings in Appendix C. Appendix C counts subjects, Appendix B counts
-transactions; the 83 above counts each transaction once.
+The second and third rows overlap, and it is worth saying so rather than
+letting a reader add them up wrong. When a named listing in Appendix C sells,
+its settlement is a sale transaction in Appendix B. Appendix C counts subjects,
+Appendix B counts transactions; the 89 above counts each transaction once.
 
 ## Verified totals
 
-Read from the transaction receipts on Ethereum mainnet, the 83 transactions in
-Appendices A and B paid **62,569 ARKM** to the two addresses above between
-**September 2023 and August 2026**: 36,301 ARKM in bounty payouts and 26,268
-ARKM in report sales. All 83 succeeded, and each one carries an ARKM transfer
+Read from the transaction receipts on Ethereum mainnet, the 89 transactions in
+Appendices A and B paid **78,180 ARKM** to the two addresses above between
+**September 2023 and November 2026**: 36,301 ARKM in bounty payouts and 41,879
+ARKM in report sales. All 89 succeeded, and each one carries an ARKM transfer
 to one of these two addresses. The figure is the sum of those transfers only;
 where a payout was batched with other recipients, their amounts are not
 counted. Anyone can reproduce it from the linked hashes with any Ethereum RPC
@@ -61,6 +61,7 @@ Every placement is listed in Appendix D.
 - On-chain attribution and wallet-cluster analysis
 - Fund-flow tracing and money-laundering pattern detection
 - Named-entity and treasury investigation
+- Institutional custody attribution for ETFs, ETPs and treasury companies
 - Token-distribution and launch analysis, including ICO and sniper activity
 - Structured, buyer-ready intelligence reporting
 - Solana and EVM ecosystem forensics
@@ -109,13 +110,13 @@ verifiable on the Arkham Intel Exchange.
 8. [`0x30a49882...a816a`](https://arkm.com/explorer/tx/0x30a49882f29bf9e7fe80453c47215db288123e4f333892bf40f305fb5d9a816a)
 9. [`0x3ce4e259...0206`](https://arkm.com/explorer/tx/0x3ce4e2594d7b91197362addb3cd188f16a327c435be0ea80d906690fd5f00206)
 10. [`0x3b80f356...0d6c`](https://arkm.com/explorer/tx/0x3b80f356ff5ad59ba017ad34e554b6c80feaf3b6dab613102290146f68ea0d6c)
-11. [`0x7f6807bd...c3f2`](https://arkm.com/explorer/tx/0x7f6807bde3815ca01c15337f5d8b0cffcab2f445edfb542aefd18bf3f084c3d2)
+11. [`0x7f6807bd...c3d2`](https://arkm.com/explorer/tx/0x7f6807bde3815ca01c15337f5d8b0cffcab2f445edfb542aefd18bf3f084c3d2)
 12. [`0x63fcdcb6...2a0e`](https://arkm.com/explorer/tx/0x63fcdcb65867d9588deae915fb857827ca004173c5d8f0aeeeae29ba2c1e2a0e)
 13. [`0x2ab22a3b...c279`](https://arkm.com/explorer/tx/0x2ab22a3b68bbfa7e934f3c47a2f7e664acee0ec86725320a29d2ab098248c279)
 14. [`0xbc917bca...4d98`](https://arkm.com/explorer/tx/0xbc917bca69da02caf9876f888f17067ef2cb6cff0bd5855822dc2fb8baae4d98)
 15. [`0x6078ea58...d264`](https://arkm.com/explorer/tx/0x6078ea584d27f660e7709be22542f761d8c6a6339093e5c023587044df1bd264)
 16. [`0xb92197a1...20b3`](https://arkm.com/explorer/tx/0xb92197a19bc215bc20b0a2ea95a9930b5ec0ab7f1048b95f7ca0a1ce3ce720b3)
-17. [`0xa66402e7...00a2`](https://arkm.com/explorer/tx/0xa66402e713a0df74586950f9510c3f684c5a4b358dee1e8e6a2aea7ec7c900c2)
+17. [`0xa66402e7...00c2`](https://arkm.com/explorer/tx/0xa66402e713a0df74586950f9510c3f684c5a4b358dee1e8e6a2aea7ec7c900c2)
 18. [`0x173df3ab...8b43`](https://arkm.com/explorer/tx/0x173df3ab7220274ec39b71cc2608ba9c926a9d9b8b3a0ee1f3cd1efb3c538b43)
 19. [`0x6b7feb66...0034e`](https://arkm.com/explorer/tx/0x6b7feb668c44ed547fffc28b35cfb439c7f7bb8ab7efdcef8c462d14a4c0034e)
 20. [`0x03952770...8439`](https://arkm.com/explorer/tx/0x039527704f35c2c55ccf211e9616f3e831cb3831015ddfa7496c3a39fe588439)
@@ -130,8 +131,8 @@ verifiable on the Arkham Intel Exchange.
 29. [`0xbb1a3b9d...f6b46`](https://arkm.com/explorer/tx/0xbb1a3b9d58a0a16e48cfe61b228e510ec0f7935714d6243af058db0012ef6b46)
 30. [`0xfc0e8d72...f5bb`](https://arkm.com/explorer/tx/0xfc0e8d725307c5d5db376edc9d0b4346e94e4f9517a7e143ff4a3bccc288f5bb)
 31. [`0x78fdb07c...dcce`](https://arkm.com/explorer/tx/0x78fdb07cb99716bceebe91d86b0a3150543ff1de554e3cb888c4591a831bdcce)
-32. [`0xd819b988...c634`](https://arkm.com/explorer/tx/0xd819b9881a7a296a0117f15f4b3fc2c5019b722cb3bdd857cf15777bea7c634c)
-33. [`0x37b89e9c...2f34`](https://arkm.com/explorer/tx/0x37b89e9cf4ee55728682be58e94d614a7cacb3f8d4165dd8e10459414ee72b34)
+32. [`0xd819b988...634c`](https://arkm.com/explorer/tx/0xd819b9881a7a296a0117f15f4b3fc2c5019b722cb3bdd857cf15777bea7c634c)
+33. [`0x37b89e9c...2b34`](https://arkm.com/explorer/tx/0x37b89e9cf4ee55728682be58e94d614a7cacb3f8d4165dd8e10459414ee72b34)
 34. [`0x4f5e4dbe...6ce8`](https://arkm.com/explorer/tx/0x4f5e4dbe222c8591814548ea3523564214924cf664281c488b082d8e9fda6ce8)
 35. [`0x4a294ea3...c2e2`](https://arkm.com/explorer/tx/0x4a294ea364a4e8de830e6a313fa3f3412236684cac06206a97c6f9ee70b7c2e2)
 36. [`0x9fc10643...272e`](https://arkm.com/explorer/tx/0x9fc106437826fbdf5e09fe5cc2d08aedab214c88dfbc06a20cecc8950aa7272e)
@@ -162,7 +163,7 @@ verifiable on the Arkham Intel Exchange.
 # Appendix B: Arkham paid intelligence sales
 
 Transactions for standalone intelligence reports sold to buyers on the Arkham
-Intel Exchange. 29 transactions.
+Intel Exchange. 35 transactions.
 
 1. [`0x6ca4dc88...f93b`](https://arkm.com/explorer/tx/0x6ca4dc88e3423656ce167e8649dbd909039bf165b0a46f7e1eabe7261fe1f93b)
 2. [`0xa66f0c50...0ded`](https://arkm.com/explorer/tx/0xa66f0c5039b17f1c7ea30eb703d72839415fadf2c75e7d55f428e8ad3bfe0ded)
@@ -191,12 +192,23 @@ Intel Exchange. 29 transactions.
 25. [`0xcf640e4b...311d`](https://arkm.com/explorer/tx/0xcf640e4bb26bccdf049b637eb1d3b77d6cb184c4f24ade06ffc9df2e9125311d)
 26. [`0x62c96ccc...da1f`](https://arkm.com/explorer/tx/0x62c96ccce12156629dc184ba21971d3da95514ca36dd792778f111fbf6cada1f)
 
-The three below settled the last three named listings in Appendix C, which is
-why that appendix no longer has anything in its "currently listed" column.
+The three below settled three named listings in Appendix C, sold in August
+2026.
 
 27. [`0x6852ba84...e292`](https://arkm.com/explorer/tx/0x6852ba84a3e6fdd8b85c7df2c73c69f474e86a11b7995ecacb99504ca3b9e292), SkyAI Inc
 28. [`0x2eb7f620...6f12`](https://arkm.com/explorer/tx/0x2eb7f62039eea0bf2d5edc1cc622547a43784a393c7155b80c10eafa52226f12), Hyperion DeFi
 29. [`0x4da6ee46...f490a`](https://arkm.com/explorer/tx/0x4da6ee46ae49b8a3d667429f2a20fb0899432260bac2d14046193abf8bbf490a), Enlivex
+
+The six below are the sales settled in November 2026, 15,611 ARKM together,
+paid by the same Arkham sale address that paid 22 of entries 1 to 29. Six
+named listings in Appendix C sold after August 2026.
+
+30. [`0x3d321b78...22b3`](https://arkm.com/explorer/tx/0x3d321b7832bd4c5dc932421812831d72c25d3d26eba52125e39c305708b522b3), 5 November 2026
+31. [`0x11024413...f1d9`](https://arkm.com/explorer/tx/0x1102441370d968975b093d91fbfacb495420b8c7ce58a6f1ab2720d3f4edf1d9), 8 November 2026
+32. [`0x54101e0b...9dbe`](https://arkm.com/explorer/tx/0x54101e0bbc3c53a4d76dece840d93b8d6adabc4e8fd89789cf1bca0662379dbe), 8 November 2026
+33. [`0xd6ab494e...eae2`](https://arkm.com/explorer/tx/0xd6ab494eeb7e4dd4e4f96d64c7753659dbdd333bc61a962d966379f67da8eae2), 8 November 2026
+34. [`0x7154a9b6...2403`](https://arkm.com/explorer/tx/0x7154a9b657e918437d52bd43cdb89830fdc1e8814507d0b52033a75e9ab62403), 8 November 2026
+35. [`0x7ad7b01f...fdce`](https://arkm.com/explorer/tx/0x7ad7b01fc4896301e7b92917db7ba64b8b39fae968c0f42189fd29ec99e0fdce), 8 November 2026
 
 ---
 
@@ -205,10 +217,12 @@ why that appendix no longer has anything in its "currently listed" column.
 Named research reports sold on the Arkham Marketplace. These are titled,
 subject-specific investigations, not anonymous bounty submissions.
 
-All nine have now sold. The last three cleared on 20, 20 and 25 August 2026;
-their settlement transactions are entries 27 to 29 in Appendix B, so each one
-resolves to a buyer paying for that exact report rather than to a listing page
-alone.
+Twenty-one listings: fifteen sold, six currently listed. Three sold on 20, 20
+and 25 August 2026; their settlement transactions are entries 27 to 29 in
+Appendix B, so each one resolves to a buyer paying for that exact report rather
+than to a listing page alone. Six more sold after August 2026; their sale state
+shows on each listing page, and the six sale transactions since then are
+entries 30 to 35 in Appendix B.
 
 ## Purchased by buyers
 
@@ -221,6 +235,21 @@ alone.
 - [Hot Wallets](https://arkm.com/marketplace/listings/13a293b77e8040c188bfecf0ae5da6f0)
 - [Eightco Holdings](https://arkm.com/marketplace/listings/c4f2be99f1fe46f19f23369344b52d83)
 - [Kelsier Ventures wallet-cluster research](https://arkm.com/marketplace/listings/f2251f17dad240cca86a490c00af4b5c)
+- [Europe's Hidden ETP Vaults](https://arkm.com/marketplace/listings/de852baf-108e-4076-af7f-b219914bf18e)
+- [Seized, Mined & Stacked: $369M Traced](https://arkm.com/marketplace/listings/150a83b5-7205-4fa2-b2ba-99362a036562)
+- [H100 Group AB](https://arkm.com/marketplace/listings/f65a4b5f-6f3a-4948-98ca-743d8a5fbcb7)
+- [Solana ETFs](https://arkm.com/marketplace/listings/960fbb3f-eafb-4896-8f00-802d7283e1d7)
+- [Silvia, Inc. Bitcoin treasury](https://arkm.com/marketplace/listings/82abebf0-6d3d-45f1-813b-273bfe87c82d)
+- [Jack Dorsey](https://arkm.com/marketplace/listings/078aa93f-3a2e-4654-9b9f-98a786a85e8c)
+
+## Currently listed
+
+- [$2.57B Crypto ETP & ETF Custody Package](https://arkm.com/marketplace/listings/dc5e666c-7764-4913-867e-bae573a2f4bc): iShares, 21Shares, Hashdex, Bitwise and 3iQ; 25,006 BTC, 28,286 ETH and 6.91M SOL. Verified by the Arkham Foundation.
+- [The $750M Blind Spot: Institutional Wallets Uncovered](https://arkm.com/marketplace/listings/da5c687a-a5b0-444b-a68d-abb0b8c70de3): 15 funds, treasuries and BTC bridges, 26 products; 8,577 BTC, 62,513 ETH and 903K SOL. Verified by the Arkham Foundation.
+- [Tim Draper (23,805.67 BTC)](https://arkm.com/marketplace/listings/7d9c7334-493f-4695-9d9c-c79631ab4a1d)
+- [Jeffrey Berns (150,000 ETH)](https://arkm.com/marketplace/listings/1167f5b5-eaa2-4b59-83af-c92717402a36)
+- [Exchanges](https://arkm.com/marketplace/listings/0e8698f4-3bc5-4eef-93b5-4d39670f7980)
+- [CEA Industries](https://arkm.com/marketplace/listings/1084464c-ab6a-499b-9931-1f763d3356b8)
 
 Note the pattern in these titles. Named-entity and treasury attribution is the
 same class of question the first public OSI Case asks about a listed company's
