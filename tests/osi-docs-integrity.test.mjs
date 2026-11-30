@@ -147,18 +147,38 @@ const countLinks = (text, pattern) => (text.match(pattern) || []).length;
 const bountyLinks = countLinks(sections[1] || "", /arkm\.com\/explorer\/tx\//g);
 const salesLinks = countLinks(sections[2] || "", /arkm\.com\/explorer\/tx\//g);
 const listingLinks = countLinks(sections[3] || "", /arkm\.com\/marketplace\/listings\//g);
+// The counts are read from the appendices, so the page can grow without this
+// test being edited, but every stated number must still equal what is listed.
+const listingSection = sections[3] || "";
+const soldStart = listingSection.indexOf("## Purchased by buyers");
+const listedStart = listingSection.indexOf("## Currently listed");
+const soldLinks = soldStart < 0 ? -1 : countLinks(
+  listingSection.slice(soldStart, listedStart < 0 ? undefined : listedStart),
+  /arkm\.com\/marketplace\/listings\//g);
+const listedLinks = listedStart < 0 ? 0 : countLinks(
+  listingSection.slice(listedStart), /arkm\.com\/marketplace\/listings\//g);
+const totalTransactions = bountyLinks + salesLinks;
+const allTxLinks = [...`${sections[1] || ""}${sections[2] || ""}`.matchAll(
+  /arkm\.com\/explorer\/tx\/(0x[0-9a-f]{64})/g)].map((m) => m[1]);
 ok(`bounty payout count matches the transactions listed (${bountyLinks})`,
-  bountyLinks === 54 && /\| 54 \|/.test(proofOfWork));
+  bountyLinks > 0 && new RegExp(`\\| ${bountyLinks} \\| Bounty payout`).test(proofOfWork));
 ok(`paid report sale count matches the transactions listed (${salesLinks})`,
-  salesLinks === 29 && /\| 29 \|/.test(proofOfWork));
-// The last three sales settled three of the nine named listings, so the two
-// rows genuinely overlap. A reader who adds them up must be told that, or the
-// page inflates itself by three transactions without meaning to.
+  salesLinks > 0 && new RegExp(`\\| ${salesLinks} \\| Paid intelligence report sale`).test(proofOfWork));
+ok("no payout or sale transaction is listed twice",
+  new Set(allTxLinks).size === allTxLinks.length);
+// Sold named listings settle as sale transactions, so the two rows genuinely
+// overlap. A reader who adds them up must be told that, or the page inflates
+// itself without meaning to.
 ok("the track record states the overlap between sale transactions and named listings",
-  /overlap by three/.test(proofOfWork)
-  && /83 transactions tied to real, paid intelligence work/.test(proofOfWork));
+  /The second and third rows overlap/.test(proofOfWork)
+  && /counts each transaction once/.test(proofOfWork)
+  && proofOfWork.includes(`${totalTransactions} transactions tied to real, paid intelligence work`));
+ok(`the verified totals count the same ${totalTransactions} transactions`,
+  proofOfWork.replace(/\s+/g, " ").includes(`the ${totalTransactions} transactions in Appendices A and B`)
+  && proofOfWork.includes(`All ${totalTransactions} succeeded`));
 ok(`marketplace listing count matches the listings shown (${listingLinks})`,
-  listingLinks === 9 && /\| 9 \|/.test(proofOfWork));
+  listingLinks === soldLinks + listedLinks
+  && proofOfWork.includes(`| ${listingLinks} | Named marketplace research listings: ${soldLinks} sold, ${listedLinks} currently listed |`));
 ok("the track record discloses its own lost submission rather than omitting it",
   /Disclosure on the X ICOs submission/.test(proofOfWork));
 // The first place is the one placement a reader should not have to take from

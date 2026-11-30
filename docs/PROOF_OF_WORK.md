@@ -217,8 +217,8 @@ named listings in Appendix C sold after August 2026.
 Named research reports sold on the Arkham Marketplace. These are titled,
 subject-specific investigations, not anonymous bounty submissions.
 
-Twenty-one listings: fifteen sold, six currently listed. Three sold on 20, 20
-and 25 August 2026; their settlement transactions are entries 27 to 29 in
+Twenty-one listings: fifteen sold, six currently listed. Three cleared on 20,
+20 and 25 August 2026; their settlement transactions are entries 27 to 29 in
 Appendix B, so each one resolves to a buyer paying for that exact report rather
 than to a listing page alone. Six more sold after August 2026; their sale state
 shows on each listing page, and the six sale transactions since then are
