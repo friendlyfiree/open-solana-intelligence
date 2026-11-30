@@ -22,7 +22,7 @@ concurrency:
 jobs:
   foundation:
     name: Stage-5 foundation validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       # Standard Supabase local database endpoint (see supabase/config.toml db.port).
       OSI_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
