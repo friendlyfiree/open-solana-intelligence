@@ -215,7 +215,8 @@ named listings in Appendix C sold after August 2026.
 # Appendix C: Arkham marketplace research listings
 
 Named research reports sold on the Arkham Marketplace. These are titled,
-subject-specific investigations, not anonymous bounty submissions.
+subject-specific investigations, not anonymous bounty submissions. Every
+listing below carries the Arkham Foundation Verified badge on its listing page.
 
 Twenty-one listings: fifteen sold, six currently listed. Three cleared on 20,
 20 and 25 August 2026; their settlement transactions are entries 27 to 29 in
@@ -244,8 +245,8 @@ entries 30 to 35 in Appendix B.
 
 ## Currently listed
 
-- [$2.57B Crypto ETP & ETF Custody Package](https://arkm.com/marketplace/listings/dc5e666c-7764-4913-867e-bae573a2f4bc): iShares, 21Shares, Hashdex, Bitwise and 3iQ; 25,006 BTC, 28,286 ETH and 6.91M SOL. Verified by the Arkham Foundation.
-- [The $750M Blind Spot: Institutional Wallets Uncovered](https://arkm.com/marketplace/listings/da5c687a-a5b0-444b-a68d-abb0b8c70de3): 15 funds, treasuries and BTC bridges, 26 products; 8,577 BTC, 62,513 ETH and 903K SOL. Verified by the Arkham Foundation.
+- [$2.57B Crypto ETP & ETF Custody Package](https://arkm.com/marketplace/listings/dc5e666c-7764-4913-867e-bae573a2f4bc): iShares, 21Shares, Hashdex, Bitwise and 3iQ; 25,006 BTC, 28,286 ETH and 6.91M SOL.
+- [The $750M Blind Spot: Institutional Wallets Uncovered](https://arkm.com/marketplace/listings/da5c687a-a5b0-444b-a68d-abb0b8c70de3): 15 funds, treasuries and BTC bridges, 26 products; 8,577 BTC, 62,513 ETH and 903K SOL.
 - [Tim Draper (23,805.67 BTC)](https://arkm.com/marketplace/listings/7d9c7334-493f-4695-9d9c-c79631ab4a1d)
 - [Jeffrey Berns (150,000 ETH)](https://arkm.com/marketplace/listings/1167f5b5-eaa2-4b59-83af-c92717402a36)
 - [Exchanges](https://arkm.com/marketplace/listings/0e8698f4-3bc5-4eef-93b5-4d39670f7980)
