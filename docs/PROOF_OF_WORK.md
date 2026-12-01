@@ -236,17 +236,17 @@ entries 30 to 35 in Appendix B.
 - [Hot Wallets](https://arkm.com/marketplace/listings/13a293b77e8040c188bfecf0ae5da6f0)
 - [Eightco Holdings](https://arkm.com/marketplace/listings/c4f2be99f1fe46f19f23369344b52d83)
 - [Kelsier Ventures wallet-cluster research](https://arkm.com/marketplace/listings/f2251f17dad240cca86a490c00af4b5c)
-- [Europe's Hidden ETP Vaults](https://arkm.com/marketplace/listings/de852baf-108e-4076-af7f-b219914bf18e): seven European Bitcoin ETPs, CoinShares Physical Bitcoin (BITC), VanEck Bitcoin ETN (VBTC), Invesco Physical Bitcoin (BTIC), Virtune Bitcoin (VIRBTC), Xtrackers Galaxy Physical Bitcoin (XXBT), Amundi Bitcoin ETP and DDA/Iconic Physical Bitcoin (XBTI).
-- [Seized, Mined & Stacked: $369M Traced](https://arkm.com/marketplace/listings/150a83b5-7205-4fa2-b2ba-99362a036562)
+- [Europe's Hidden ETP Vaults](https://arkm.com/marketplace/listings/de852baf-108e-4076-af7f-b219914bf18e): seven European Bitcoin ETPs (CoinShares BITC, VanEck VBTC, Invesco BTIC, Virtune VIRBTC, Xtrackers Galaxy XXBT, Amundi Bitcoin ETP and DDA/Iconic XBTI).
+- [Seized, Mined & Stacked: $369M Traced](https://arkm.com/marketplace/listings/150a83b5-7205-4fa2-b2ba-99362a036562): Finnish Customs seized bitcoin, BitMine Immersion Technologies (BTC and ETH), Yueda Digital Holding (all chains), SOS Limited, Stack BTC Plc, Coinsilium Group and B HODL PLC.
 - [H100 Group AB](https://arkm.com/marketplace/listings/f65a4b5f-6f3a-4948-98ca-743d8a5fbcb7)
-- [Solana ETFs](https://arkm.com/marketplace/listings/960fbb3f-eafb-4896-8f00-802d7283e1d7): Grayscale Solana Trust (GSOL), Morgan Stanley Solana Trust (MSOL), Invesco Galaxy Solana (QSOL) and Franklin Solana (SOEZ).
+- [Solana ETFs](https://arkm.com/marketplace/listings/960fbb3f-eafb-4896-8f00-802d7283e1d7): Grayscale GSOL, Morgan Stanley MSOL, Invesco Galaxy QSOL and Franklin SOEZ.
 - [Silvia, Inc. Bitcoin treasury](https://arkm.com/marketplace/listings/82abebf0-6d3d-45f1-813b-273bfe87c82d)
 - [Jack Dorsey](https://arkm.com/marketplace/listings/078aa93f-3a2e-4654-9b9f-98a786a85e8c)
 
 ## Currently listed
 
-- [$2.57B Crypto ETP & ETF Custody Package](https://arkm.com/marketplace/listings/dc5e666c-7764-4913-867e-bae573a2f4bc): iShares Bitcoin ETP (IB1T), 21Shares Solana Staking ETP (ASOL), Hashdex Nasdaq CME Crypto Index ETF (NCIQ), Bitwise 10 Crypto Index ETF (BITW) and 3iQ Solana Staking ETF (SOLQ); 25,006 BTC, 28,286 ETH and 6.91M SOL.
-- [The $750M Blind Spot: Institutional Wallets Uncovered](https://arkm.com/marketplace/listings/da5c687a-a5b0-444b-a68d-abb0b8c70de3): 15 funds, treasuries and BTC bridges, 26 products; 8,577 BTC, 62,513 ETH and 903K SOL. Function FBTC, Bitlayer Bridge, Rootstock PowPeg, Lorenzo enzoBTC, Global X 21Shares Bitcoin (EBTC) and Ethereum (EETH), Virtune's 12 ETPs, 3iQ The Ether Fund (QETH) and Ether Staking (ETHQ), ANAP Holdings, DigitalX Bitcoin (BTXX), Purpose Solana (SOLL), Bitwise Solana Staking (BSOL) and Physical Solana (ESOL), and 21Shares Solana Staking (TSOL).
+- [$2.57B Crypto ETP & ETF Custody Package](https://arkm.com/marketplace/listings/dc5e666c-7764-4913-867e-bae573a2f4bc): iShares IB1T, 21Shares ASOL, Hashdex NCIQ, Bitwise BITW and 3iQ SOLQ; 25,006 BTC, 28,286 ETH and 6.91M SOL.
+- [The $750M Blind Spot: Institutional Wallets Uncovered](https://arkm.com/marketplace/listings/da5c687a-a5b0-444b-a68d-abb0b8c70de3): 15 funds, treasuries and BTC bridges (Function FBTC, Bitlayer Bridge, Rootstock PowPeg, Lorenzo enzoBTC, Global X EBTC and EETH, Virtune with 12 ETPs, 3iQ QETH and ETHQ, ANAP Holdings, DigitalX BTXX, Purpose SOLL, Bitwise BSOL and ESOL, 21Shares TSOL); 8,577 BTC, 62,513 ETH and 903K SOL.
 - [Tim Draper (23,805.67 BTC)](https://arkm.com/marketplace/listings/7d9c7334-493f-4695-9d9c-c79631ab4a1d)
 - [Jeffrey Berns (150,000 ETH)](https://arkm.com/marketplace/listings/1167f5b5-eaa2-4b59-83af-c92717402a36)
 - [Exchanges](https://arkm.com/marketplace/listings/0e8698f4-3bc5-4eef-93b5-4d39670f7980)
