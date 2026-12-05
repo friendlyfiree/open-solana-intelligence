@@ -828,7 +828,12 @@ test('the Report form guides toward a public-safe summary without forbidding its
   await expect(page.locator('#osi-report-modal')).toHaveClass(/open/);
 
   const hint = page.locator('#osi-report-summary-help');
-  await expect(hint).toContainText('only part of your Report that the public can ever read');
+  await expect(hint).toContainText('Readers see this summary first.');
+  // Publication makes the full analysis public (body_is_public defaults to
+  // true), so the form must not promise the author it stays private.
+  await expect(hint).toContainText('the full analysis above is public too');
+  await expect(page.locator('#osi-report-narrative-help')).toContainText('If this exact version is published, this analysis becomes public.');
+  await expect(page.locator('#osi-report-modal')).not.toContainText('never published');
   // The old copy claimed the opposite on both counts and is what produced a
   // published Report nobody could read.
   await expect(hint).not.toContainText('Optional');

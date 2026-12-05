@@ -616,7 +616,7 @@
       var progress='<div class="osi-report-quorum" aria-label="'+esc(t('Publication quorum'))+'"><span><b>'+esc(q.approve_count||0)+'</b> / '+esc(q.required_count||0)+' '+esc(t('analysts'))+'</span><span><b>'+esc(Number(q.approve_weight||0).toFixed(2))+'</b> / '+esc(Number(q.required_weight||0).toFixed(2))+' '+esc(t('weight'))+'</span></div>';
       var summary=row.content_public_safe
         ? '<div class="osi-report-public-body"><h4>'+esc(t('Published finding'))+'</h4>'+publicProse(row.content_public_safe)+'</div>'
-        : '<p class="osi-report-public-body" role="note"><b>'+esc(t('No public-safe summary was provided.'))+'</b> '+esc(t('Publication metadata, public evidence and proof remain available. The restricted Report body is not public.'))+'</p>';
+        : '<p class="osi-report-public-body" role="note"><b>'+esc(t('No public-safe summary was provided.'))+'</b> '+esc(t(row.public_body?'The full reviewed analysis is shown below, with public evidence and proof.':'Publication metadata, public evidence and proof remain available. The restricted Report body is not public.'))+'</p>';
       // The reviewed analysis itself, when its author published it. This is the
       // reasoning behind the finding above, and it is the reason a reader can
       // check the work instead of taking the conclusion on trust. It is the

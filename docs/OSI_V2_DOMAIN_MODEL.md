@@ -218,7 +218,7 @@ Derived read-only **views** may expose convenience fields (e.g. `case_current_re
 | Data | Private (pre-open) | Public (post-open) |
 |---|---|---|
 | Case title/category/public summary | owner+analyst+maintainer | public |
-| Report `body_private` | author+analyst+maintainer | always restricted; never an anonymous fallback |
+| Report `body_private` | author+analyst+maintainer; public once its exact version is published with `body_is_public` true (the default) | restricted before publication; never an anonymous fallback for an unpublished version |
 | Report `content_public_safe` | authorized while pending | public after exact-version publication when supplied; honest nullable state otherwise |
 | Evidence `is_public=false` | authorized only | still restricted |
 | Review decisions | analyst+maintainer | **public analyst attribution** (identity, decision, weight snapshot, timestamp, proof type) — correction #14; private reason codes restricted |
