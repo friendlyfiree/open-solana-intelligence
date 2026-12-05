@@ -134,7 +134,7 @@
   // Links are split on new lines and on a comma that starts another link, so
   // an https URL that contains a comma stays whole and two links on one line
   // never merge into one. Addresses and signatures may be comma-separated.
-  function lines(id,kind){var node=document.getElementById(id);if(!node)return[];return String(node.value||'').split(kind==='url'?/\r?\n|,\s*(?=https?:\/\/)/i:/[\r\n,]+/).map(function(value){return value.trim();}).filter(Boolean).map(function(ref){return{kind:kind,ref:ref};});}
+  function lines(id,kind){var node=document.getElementById(id);if(!node)return[];return String(node.value||'').split(kind==='url'?/\r?\n|,\s+(?=https?:\/\/)/i:/[\r\n,]+/).map(function(value){value=value.trim();return kind==='url'?value.replace(/,+$/,'').trim():value;}).filter(Boolean).map(function(ref){return{kind:kind,ref:ref};});}
   function payload(){
     return{
       title_public_safe:document.getElementById('osi-wire-title').value,

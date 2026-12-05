@@ -825,11 +825,15 @@
   // The task card is shared by every lane, but a decision word means different
   // things in each: "reject" is a normal-investigation rejection only in the
   // Case opening lane, and keeps the selected Report in challenge adjudication.
+  var SEAL_DECISION_LABELS={select:'Approve the process seal',abstain:'Abstain'};
   var PLAIN_VOTE_LABELS={approve:'Approve',reject:'Reject',request_revision:'Request revision',request_changes:'Request changes',abstain:'Abstain'};
   function taskVoteLabel(task){
     var vote=String(task&&task.currentVote||'');
     if(task&&task.lane==='initial_open')return reviewDecisionLabel(vote);
     if(task&&task.lane==='challenge_adjudication'&&MERIT_DECISION_LABELS[vote])return t(MERIT_DECISION_LABELS[vote]);
+    // A seal review is signed as 'select' on the winning version, but it
+    // approves the process seal; it is not a primary-Report selection.
+    if(task&&task.lane==='seal_reviews'&&SEAL_DECISION_LABELS[vote])return t(SEAL_DECISION_LABELS[vote]);
     if(PLAIN_VOTE_LABELS[vote])return t(PLAIN_VOTE_LABELS[vote]);
     return reviewDecisionLabel(vote);
   }
@@ -960,6 +964,16 @@
       var result=await sessionRead('challenge:mine','list_my_challenges');if(token!==state.loadToken)return;
       state.challenges=result.challenges||[];drawMyChallenges();
     }catch(error){if(token!==state.loadToken)return;var host=document.getElementById('field-cases');if(host){var refresh=/^read_session_(expired|wrong_scope)$/.test(String(error&&error.message||''));host.removeAttribute('data-drawn-mode');host.innerHTML='<div class="osi-v2-empty osi-v2-error"><b>'+esc(t('Challenge workspace locked'))+'</b><span>'+esc(userError(error))+'</span>'+(refresh?'<button class="osi-action" type="button" data-challenge-access-refresh>'+esc(t('Refresh private access'))+'</button>':'<button class="osi-action" type="button" data-challenge-access-retry>'+esc(t('Try again'))+'</button>')+'</div>';var again=host.querySelector('[data-challenge-access-retry]');if(again)again.addEventListener('click',function(){openMyChallenges({authorize:true});});var retry=host.querySelector('[data-challenge-access-refresh]');if(retry)retry.addEventListener('click',function(){window.osiV2RefreshReadSession(['challenge:mine']).then(function(){openMyChallenges({authorize:true});});});}}
+  }
+  // A search, filter or sort redraws only a list that is on screen and holds
+  // rows of its own kind. While a list loads, or after it failed, the loading
+  // or error panel stays: rows left from another list are never drawn under
+  // this heading, and a failure is never replaced by an empty list.
+  function redrawCases(){
+    var host=document.getElementById('field-cases');
+    if(!host||state.locked)return;
+    if(state.casesMode!==state.mode||host.getAttribute('data-drawn-mode')!==state.mode)return;
+    drawCases();
   }
   function drawCases(){
     var host=document.getElementById('field-cases');
@@ -1417,17 +1431,20 @@
     });
   }
   function validEvidenceUrl(value){
+    // The server refuses a link with a space inside it, so the form names it here.
+    if(/\s/.test(value))return false;
     try{var parsed=new URL(value);return parsed.protocol==='https:'&&!parsed.username&&!parsed.password;}catch(_){return false;}
   }
   // Each evidence entry with the textarea line it sits on. A link is split on
-  // new lines and on a comma that starts another link, so an https URL that
-  // contains a comma stays whole; addresses and signatures may also be
+  // new lines and on a comma plus a space before another link, so an https URL
+  // that contains a comma (even ',https://' inside a query) stays whole, and a
+  // comma that only ends a link is dropped; addresses and signatures may also be
   // comma-separated on one line. Line numbers are the lines the person sees,
   // blank lines included.
   function evidenceEntries(value,kind){
     var out=[];
     String(value||'').split(/\r?\n/).forEach(function(raw,index){
-      (kind==='url'?raw.split(/,\s*(?=https?:\/\/)/i):raw.split(',')).forEach(function(part){var ref=part.trim();if(ref)out.push({ref:ref,line:index+1});});
+      (kind==='url'?raw.split(/,\s+(?=https?:\/\/)/i):raw.split(',')).forEach(function(part){var ref=part.trim();if(kind==='url')ref=ref.replace(/,+$/,'').trim();if(ref)out.push({ref:ref,line:index+1});});
     });
     return out;
   }
@@ -2041,8 +2058,14 @@
       var uncountedNote=uncountedOnly?'<span>'+esc(uncounted===1
         ?t('1 analyst approval was not counted: no current SAS review authority.')
         :t('{count} analyst approvals were not counted: no current SAS review authority.',{count:uncounted}))+'</span>':'';
+      // A public Case whose approvals are all uncounted now still went public
+      // through a confirmed opening; that Memo stays the first public fact.
+      var openedUrl=uncountedOnly?solscanTx(opened&&opened.solscan_url):'';
+      var openedProof=!uncountedOnly?''
+        :openedUrl?'<a class="osi-proof-link" href="'+esc(openedUrl)+'" target="_blank" rel="noopener">'+esc(t('Verify the opening Memo on Solscan'))+'</a>'
+        :'<span class="osi-case-quiet">'+esc(t('No confirmed opening Memo is public for this Case yet.'))+'</span>';
       return String(item.visibility||'')==='public'
-        ? '<div class="osi-state-message" role="note"><b>'+esc(t('Opened for public investigation'))+'</b>'+(uncountedOnly?uncountedNote:'<span>'+esc(t('No attributable initial-review row is exposed for this Case. OSI shows no reviewer it cannot prove.'))+'</span>')+'</div>'
+        ? '<div class="osi-state-message" role="note"><b>'+esc(t('Opened for public investigation'))+'</b>'+(uncountedOnly?uncountedNote+openedProof:'<span>'+esc(t('No attributable initial-review row is exposed for this Case. OSI shows no reviewer it cannot prove.'))+'</span>')+'</div>'
         : '<div class="osi-state-message warning" role="note"><b>'+esc(t('Awaiting initial review'))+'</b><span>'+esc(t('This Case stays private until an eligible analyst or a full maintainer records an approve-open decision.'))+'</span>'+uncountedNote+'</div>';
     }
     var who=[];
@@ -3294,7 +3317,9 @@
     if(await handleExistingPayment(preferredMethod))return;
     var generation=privateGeneration();state.paymentBusy=true;
     try{
-      var wallet=await ensureWallet();restorePaymentPending(wallet);
+      // Connecting the wallet this transfer asked for starts a new private
+      // session; the transfer continues from that session, not the one before.
+      var wallet=await ensureWallet();generation=privateGeneration();state.paymentBusy=true;restorePaymentPending(wallet);
       if(await handleExistingPayment(preferredMethod))return;
       var caps=state.capabilities||await refreshCapabilities()||{};
       assertPrivateGeneration(generation);
@@ -3411,7 +3436,7 @@
     if(!validSolInput(amount)){showToast(t('Enter a positive SOL amount with at most 9 decimals.'));return;}
     state.paymentBusy=true;
     try{
-      var wallet=await ensureWallet();
+      var wallet=await ensureWallet();generation=privateGeneration();state.paymentBusy=true;
       restorePaymentPending(wallet);
       if(state.paymentPending){showToast('Finish or re-verify the existing wallet-bound payment before preparing another transfer. Do not pay twice.');return;}
       assertPrivateGeneration(generation);
@@ -3493,7 +3518,7 @@
   // The public registry opens on every stage, so a sealed or reviewed Case is
   // as easy to find as an open one; the rail and the Status filter narrow it.
   window.fieldMine=function(mine){if(mine)return openSignedCollection('mine');state.stage='all';state.query='';state.page=1;return loadPublicCases();};
-  window.fieldSearch=function(value){state.query=String(value||'');state.page=1;drawCases();};
+  window.fieldSearch=function(value){state.query=String(value||'');state.page=1;redrawCases();};
   // Resolutions and Challenges are stage filters over the same public Case
   // list, so the rail marker follows the stage rather than the click that set
   // it. Both entry points then agree: the rail says the same thing whether the
@@ -3512,7 +3537,7 @@
   // list (My Cases or the review queue). The filter is recorded and the public
   // read draws it when it lands, instead of drawing private rows and counts
   // under the public registry heading.
-  window.fieldFilter=function(value){state.stage=String(value||'all');state.page=1;markStageRail();if(state.pendingPublicLoad&&state.pendingPublicLoad===state.loadToken)return;drawCases();};
+  window.fieldFilter=function(value){state.stage=String(value||'all');state.page=1;markStageRail();if(state.pendingPublicLoad&&state.pendingPublicLoad===state.loadToken)return;redrawCases();};
   // Offered by the filtered-empty state so a stage filter or search term is
   // never a dead end.
   window.osiV2ClearCaseFilters=function(){
@@ -3525,9 +3550,9 @@
       button.classList.toggle('active',button.dataset.f==='all');
     });
     markStageRail();
-    drawCases();
+    redrawCases();
   };
-  window.fieldSort=function(value){state.sort=String(value||'newest');drawCases();};
+  window.fieldSort=function(value){state.sort=String(value||'newest');redrawCases();};
   window.osiV2OpenMyCases=function(options){return openSignedCollection('mine',options);};
   window.osiV2OpenMyChallenges=function(options){return openMyChallenges(options);};
   window.osiV2OpenReviewQueue=function(options){return openSignedCollection('review',options);};

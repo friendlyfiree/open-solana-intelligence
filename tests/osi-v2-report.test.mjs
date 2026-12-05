@@ -933,11 +933,12 @@ ok("legacy and preview pages never load the Report bundle",
     && readFileSync(join(root, "vercel.json"), "utf8").includes('"source": "/v2-preview.html"'));
 
 // Report and Wire forms split evidence links the same way: one per line, or
-// several on a line when a comma comes before the next https:// link, so a
-// link that itself holds a comma stays whole. The browser suite exercises the
+// several on a line when a comma and a space come before the next https://
+// link, so a link that itself holds a comma stays whole, and a comma that only
+// ends a link is dropped. The browser suite exercises the
 // Wire form; the Report form must use the same splitter.
 const wireUiSource = readFileSync(join(root, "assets/js/v2-wire-integration.js"), "utf8");
-const URL_SPLIT = "split(kind==='url'?/\\r?\\n|,\\s*(?=https?:\\/\\/)/i:/[\\r\\n,]+/)";
+const URL_SPLIT = "split(kind==='url'?/\\r?\\n|,\\s+(?=https?:\\/\\/)/i:/[\\r\\n,]+/).map(function(value){value=value.trim();return kind==='url'?value.replace(/,+$/,'').trim():value;})";
 ok("Report and Wire forms split evidence links with the same comma-aware rule",
   reportUiSource.includes(URL_SPLIT) && wireUiSource.includes(URL_SPLIT));
 

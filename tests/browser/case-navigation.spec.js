@@ -912,6 +912,8 @@ test.describe('governance rows say what the server counted', () => {
     await expect(content).toContainText('1 analyst approval was not counted: no current SAS review authority.');
     await expect(content).not.toContainText('Approved for public investigation');
     await expect(content.locator('.osi-state-message.approved')).toHaveCount(0);
+    // The confirmed opening Memo is still the public proof of how it opened.
+    await expect(content.locator('.osi-state-message').first().locator('a[href*="solscan.io/tx/"]')).toHaveText('Verify the opening Memo on Solscan');
     expect(page.__runtimeErrors).toEqual([]);
   });
 });

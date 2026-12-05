@@ -702,6 +702,7 @@
     'D17 finalization unavailable': 'D17 kesinleştirmesi kullanılamıyor',
     'Process seal': 'Süreç mührü',
     'Sign seal review': 'Mühür incelemesini imzala',
+    'Approve the process seal': 'Süreç mührünü onayla',
     'Requires an ended seven-day window, no active challenge and eligible analyst': 'Yedi günlük pencerenin sona ermesi, etkin itiraz bulunmaması ve uygun analist gerekir',
     'Seal review unavailable': 'Mühür incelemesi kullanılamıyor',
     'Memo-anchor standard process seal': 'Standart süreç mührünü Memo ile sabitle',

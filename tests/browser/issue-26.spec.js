@@ -4948,6 +4948,10 @@ test('Case intake keeps a link with a comma whole and names the real line of a b
   await page.locator('#v2-case-confirm').check();
   await page.locator('#v2-case-submit').click();
   await expect(page.locator('#v2-case-urls-error')).toHaveText('Line 3 is not a public https:// link.');
+  // The server refuses a link with a space inside, so the form names its line.
+  await page.locator('#v2-case-urls').fill('https://example.org/a\nhttps://example.org/my file.pdf');
+  await page.locator('#v2-case-submit').click();
+  await expect(page.locator('#v2-case-urls-error')).toHaveText('Line 2 is not a public https:// link.');
   // Two links pasted on one line with a comma are two links.
   let prepared = null;
   await page.route('**/functions/v1/osi-v2-case-write', async (route) => {
@@ -5210,14 +5214,14 @@ test('Wire evidence keeps comma URLs whole and names the evidence a server rejec
   await page.locator('#osi-wire-title').fill('Comma evidence Wire fixture');
   await page.locator('#osi-wire-summary').fill('A public-safe standalone finding prepared for independent review and exact publication.');
   await page.locator('#osi-wire-analysis').fill('The detailed fixture analysis follows transaction order, competing explanations, and reproducible evidence limitations.');
-  await page.locator('#osi-wire-urls').evaluate((node) => { node.value = 'https://example.org/report?ids=1,2,3, https://example.org/second\nhttps://example.org/third'; });
+  await page.locator('#osi-wire-urls').evaluate((node) => { node.value = 'https://example.org/report?ids=1,2,3, https://example.org/second,\nhttps://example.org/third?from=https://a.org,https://b.org'; });
   await page.locator('#osi-wire-transactions').evaluate((node, tx) => { node.value = `${tx}, ${tx.slice(0, -1)}2`; }, TX);
   await page.locator('#osi-wire-safety').check();
   await page.evaluate(() => window.osiSetLanguage('tr'));
   await page.locator('#osi-wire-submit').click();
   await expect.poll(() => prepared && prepared.wire && prepared.wire.evidence.length).toBe(5);
   const urls = prepared.wire.evidence.filter((item) => item.kind === 'url').map((item) => item.ref);
-  expect(urls).toEqual(['https://example.org/report?ids=1,2,3', 'https://example.org/second', 'https://example.org/third']);
+  expect(urls).toEqual(['https://example.org/report?ids=1,2,3', 'https://example.org/second', 'https://example.org/third?from=https://a.org,https://b.org']);
   expect(prepared.wire.evidence.filter((item) => item.kind === 'onchain_tx')).toHaveLength(2);
   await expect(page.locator('#osi-wire-form-status')).toHaveText('Kanıt bağlantılarından biri kamuya açık bir https:// adresi değil.');
   await page.evaluate(() => window.osiV2CloseWireForm && window.osiV2CloseWireForm());
@@ -5513,7 +5517,8 @@ test('review tasks name the current vote in the words of their own lane', async 
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
       ok: true, actor_role: 'analyst', cases: [richCase],
       review_tasks: {
-        initial_open: [], report_publication: [], resolution_selection: [], challenge_admissibility: [], seal_reviews: [],
+        initial_open: [], report_publication: [], resolution_selection: [], challenge_admissibility: [],
+        seal_reviews: [{ lane: 'seal_reviews', case_ref: CASE_REF, exact_target: 'OSI-RES-A1B2C3D4E5F60718', deadline: iso(6), conflict: false, current_vote: 'select', weight_snapshot: 1.5, next_action: 'Review process seal' }],
         challenge_adjudication: [{ lane: 'challenge_adjudication', case_ref: CASE_REF, exact_target: challenge.public_ref, deadline: iso(4), conflict: false, current_vote: 'reject', weight_snapshot: 1.5, next_action: 'Review challenge merits' }],
       },
     }) });
@@ -5535,6 +5540,10 @@ test('review tasks name the current vote in the words of their own lane', async 
   const adjudication = page.locator('#field-cases .osi-review-task[data-review-lane="challenge_adjudication"]');
   const report = page.locator('#field-cases .osi-review-task[data-review-kind="report"]').first();
   await expect(adjudication).toContainText('Reject challenge, keep the selected Report');
+  // A seal review is signed as 'select' but approves the process seal.
+  const seal = page.locator('#field-cases .osi-review-task[data-review-lane="seal_reviews"]');
+  await expect(seal).toContainText('Approve the process seal');
+  await expect(seal).not.toContainText('Select as primary');
   await expect(report).toContainText('Reject');
   for (const task of [adjudication, report]) await expect(task).not.toContainText('Reject normal investigation');
   expectCleanRuntime(page);
@@ -5568,9 +5577,13 @@ test('a failed public list stays failed across a language switch and drops priva
   await expect(list).toContainText('Private owner workspace');
   await page.locator('.fo-rail [data-fo-nav="cases"]').click();
   await expect(list).toContainText('Public registry unavailable');
-  await page.evaluate(() => window.fieldFilter('all'));
+  await page.evaluate(() => { window.fieldFilter('all'); window.fieldSort('newest'); window.fieldSearch(''); });
   await expect(list).not.toContainText('Private owner workspace');
   await expect(list).not.toContainText(PRIVATE_SENTINEL);
+  // The failure and its Retry stay; no empty registry replaces them.
+  await expect(list).toContainText('Public registry unavailable');
+  await expect(list.locator('[data-registry-retry]')).toBeVisible();
+  await expect(list).not.toContainText('No public Cases yet');
   expectCleanRuntime(page);
 });
 
@@ -5660,5 +5673,43 @@ test('a session expiry keeps an open support transfer for the same wallet', asyn
   await page.locator('#sol-ask-go').click();
   await expect.poll(() => wirePrepared && wirePrepared.wallet).toBe(WALLET);
   await expect(page.locator('#stw-toast')).not.toContainText('transfer was cancelled');
+  expectCleanRuntime(page);
+});
+
+// While My Cases waits for its private read, a sort, filter or search never
+// draws the public rows under the My Cases heading as the wallet's own.
+test('a toolbar change while My Cases loads never shows public Cases as the wallet\'s own', async ({ page }) => {
+  await ready(page, { role: 'legacy' });
+  await page.evaluate(() => window.osiNavigate('field'));
+  await expect(page.locator('#field-cases .osi-v2-row').first()).toBeVisible();
+  await page.route('**/functions/v1/osi-v2-case-read', async (route) => {
+    let body = {};
+    try { body = route.request().postDataJSON() || {}; } catch (_) {}
+    if (body.op === 'list_my_cases') await new Promise((resolve) => setTimeout(resolve, 1500));
+    return route.fallback();
+  });
+  await page.evaluate(() => { window.osiV2OpenMyCases(); });
+  await expect(page.locator('#fo-title')).toHaveText('My Cases');
+  await page.evaluate(() => { window.fieldSort('oldest'); window.fieldFilter('all'); window.fieldSearch(''); });
+  await expect(page.locator('#field-cases .osi-v2-row')).toHaveCount(0);
+  await expect(page.locator('#field-cases .osi-v2-row')).toHaveCount(1);
+  await expect(page.locator('#field-cases .osi-v2-row')).toContainText('Private owner workspace');
+  expectCleanRuntime(page);
+});
+
+// A support transfer started with no wallet connected asks for the wallet and
+// then goes on. Connecting starts a new private session, which used to end
+// the transfer in silence.
+test('a support transfer that connects the wallet goes on to the prepared transfer', async ({ page }) => {
+  await ready(page, { role: 'anonymous' });
+  await page.evaluate(() => { window.__fixtureAllowExplicitConnect = true; });
+  await page.evaluate(() => window.osiNavigate('analysts'));
+  await page.locator(`[data-analyst-wallet="${OTHER}"]`).click();
+  const support = page.locator('#ap-modal-body section', { has: page.locator('#osi-profile-support-copy') });
+  await support.getByRole('button', { name: 'Pay with Phantom' }).click();
+  await expect(page.locator('#sol-ask')).toHaveClass(/\bopen\b/);
+  await page.locator('#sol-ask-go').click();
+  await expectFixtureOperation(page, 'osi-v2-payment', 'prepare_payment');
+  expect(await page.evaluate(() => window.__fixtureProviderCounts().connect)).toBeGreaterThan(0);
   expectCleanRuntime(page);
 });
