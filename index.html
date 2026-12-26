@@ -145,7 +145,7 @@
     <div class="osi-hero-copy">
       <p class="osi-kicker"><span aria-hidden="true"></span>Public Solana intelligence</p>
       <h1 id="osi-home-title"><span class="osi-h1-line">Investigate Solana incidents.</span> <span class="osi-h1-line">Prove every step.</span></h1>
-      <p class="osi-hero-lede">Open a private Case, attach public evidence, and follow independent review to a challengeable public record.</p>
+      <p class="osi-hero-lede">Start a private Case with wallet addresses, transactions or links. Follow the review and see which findings become public.</p>
       <div class="osi-hero-actions">
         <button class="osi-button osi-button-primary" type="button" onclick="osiOpenCase()">Open a Case</button>
         <button class="osi-button osi-button-secondary" type="button" onclick="osiBrowsePublicCases()">Browse Public Cases</button>
@@ -159,14 +159,14 @@
 
     <div class="osi-hero-panel" role="figure" aria-label="Explanatory OSI Case lifecycle">
       <div class="osi-panel-topline">
-        <div><span>Case lifecycle</span><strong>Evidence becomes a public record</strong></div>
-        <span class="osi-model-label">Explanatory route</span>
+        <div><span>Case lifecycle</span><strong>From private intake to public review</strong></div>
+        <span class="osi-model-label">Quick links</span>
       </div>
       <ol class="osi-lifecycle-track">
         <li><button type="button" onclick="osiOpenCase()" aria-label="Step 1, Case: open a private Case"><span class="osi-lifecycle-index">01</span><strong>Case</strong><small>Private intake</small></button></li>
-        <li><button type="button" onclick="osiV2OpenMyReports()" aria-label="Step 2, Report: open My Reports, wallet required"><span class="osi-lifecycle-index">02</span><strong>Report</strong><small>Exact evidence</small></button></li>
-        <li><button type="button" onclick="osiV2OpenReviewQueue()" aria-label="Step 3, Review: open the review queue, eligible analysts only"><span class="osi-lifecycle-index">03</span><strong>Review</strong><small>Independent gates</small></button></li>
-        <li><button type="button" onclick="osiNavigate('records')" aria-label="Step 4, Public record: open Public Records"><span class="osi-lifecycle-index">04</span><strong>Public record</strong><small>Challengeable proof</small></button></li>
+        <li><button type="button" onclick="osiV2OpenMyReports()" aria-label="Step 2, Report: open My Reports, wallet required"><span class="osi-lifecycle-index">02</span><strong>Report</strong><small>Evidence list</small></button></li>
+        <li><button type="button" onclick="osiV2OpenReviewQueue()" aria-label="Step 3, Review: open the review queue, eligible analysts only"><span class="osi-lifecycle-index">03</span><strong>Review</strong><small>Analyst votes</small></button></li>
+        <li><button type="button" onclick="osiNavigate('records')" aria-label="Step 4, Public record: open Public Records"><span class="osi-lifecycle-index">04</span><strong>Public record</strong><small>Open to challenge</small></button></li>
       </ol>
       <div class="osi-signal-readout" aria-live="off">
         <span class="osi-signal-caption">Example step</span>
@@ -183,16 +183,16 @@
     <div class="osi-section-heading">
       <div>
         <p class="osi-kicker">How OSI works</p>
-        <h2 id="osi-route-title">Four actions. One public trail.</h2>
+        <h2 id="osi-route-title">How to contribute</h2>
       </div>
-      <p>Start private. Publish only after independent review and a challengeable outcome.</p>
+      <p>Report an incident, add findings to a public Case or check the evidence behind a decision.</p>
     </div>
     <div class="osi-route-gallery">
       <article class="osi-route-card osi-route-case">
         <div class="osi-route-art" aria-hidden="true">
           <svg viewBox="0 0 320 190" focusable="false"><path class="art-grid" d="M22 44H298M22 86H298M22 128H298M64 18V172M160 18V172M256 18V172"/><path class="art-back" d="M72 60h72l18 18h86v78H72z"/><path class="art-front" d="M58 76h76l18 18h110v74H58z"/><path class="art-line" d="M84 118h128M84 139h94"/><path class="art-scan" d="M70 102h180"/></svg>
         </div>
-        <div class="osi-route-copy"><span>01</span><h3>Open a Case</h3><p>Private-by-default intake for public evidence.</p></div>
+        <div class="osi-route-copy"><span>01</span><h3>Open a Case</h3><p>Describe the incident. Your submission stays private until the Case opens.</p></div>
         <button type="button" onclick="osiOpenCase()">Open a Case</button>
       </article>
       <article class="osi-route-card osi-route-report">
@@ -220,21 +220,21 @@
             <path class="art-lock" d="M274 151v-5a6 6 0 0112 0v5m-15 0h18v13h-18z"/>
           </svg>
         </div>
-        <div class="osi-route-copy"><span>02</span><h3>Build a Versioned Report</h3><p>Each immutable version binds to one exact evidence manifest.</p></div>
+        <div class="osi-route-copy"><span>02</span><h3>Build a Versioned Report</h3><p>Each revision keeps its own evidence list. Earlier versions stay intact.</p></div>
         <button type="button" onclick="osiV2OpenMyReports()">My Reports</button>
       </article>
       <article class="osi-route-card osi-route-review">
         <div class="osi-route-art" aria-hidden="true">
           <svg viewBox="0 0 320 190" focusable="false"><path class="art-grid" d="M22 44H298M22 86H298M22 128H298M64 18V172M160 18V172M256 18V172"/><path class="art-doc" d="M64 44h82v116H64zM174 30h82v116h-82z"/><path class="art-line" d="M84 76h42M84 96h34M194 62h42M194 82h34"/><circle class="art-lens" cx="164" cy="110" r="48"/><path class="art-check" d="M142 110l16 16 31-38"/><path class="art-handle" d="M198 144l34 34"/></svg>
         </div>
-        <div class="osi-route-copy"><span>03</span><h3>Review and Challenge</h3><p>Independent gates with a contestable outcome.</p></div>
+        <div class="osi-route-copy"><span>03</span><h3>Review and Challenge</h3><p>Eligible analysts review the evidence. You can challenge a decision with new evidence.</p></div>
         <button type="button" onclick="osiV2OpenReviewQueue()">Review Queue</button>
       </article>
       <article class="osi-route-card osi-route-proof">
         <div class="osi-route-art" aria-hidden="true">
           <svg viewBox="0 0 320 190" focusable="false"><path class="art-grid" d="M22 44H298M22 86H298M22 128H298M64 18V172M160 18V172M256 18V172"/><circle class="art-ring" cx="160" cy="94" r="62"/><circle class="art-ring art-ring-inner" cx="160" cy="94" r="43"/><path class="art-solana" d="M126 70h80l-12 13h-80zM114 88h80l12 13h-80zM126 106h80l-12 13h-80z"/><path class="art-seal" d="M134 148l-12 28 38-14 38 14-12-28"/></svg>
         </div>
-        <div class="osi-route-copy"><span>04</span><h3>Verify the Record</h3><p>Inspect signatures, Memos, and real transfer proof.</p></div>
+        <div class="osi-route-copy"><span>04</span><h3>Verify the Record</h3><p>Check wallet signatures, confirmed Memos and verified SOL transfers.</p></div>
         <button type="button" onclick="osiNavigate('prooflog')">Proof Log</button>
       </article>
     </div>
@@ -246,13 +246,13 @@
     <div class="osi-section-heading">
       <div>
         <p class="osi-kicker">Public index</p>
-        <h2 id="osi-live-title">Only real public activity appears.</h2>
+        <h2 id="osi-live-title">Cases and analysts</h2>
       </div>
-      <p>Empty means empty. OSI never invents a Case, analyst, payment, or proof.</p>
+      <p>Explore public Cases and analyst profiles without connecting a wallet.</p>
     </div>
     <div class="osi-home-live-state" id="osi-home-live-state" aria-live="polite" aria-busy="true">
       <span class="osi-state-mark" aria-hidden="true"></span>
-      <div><strong>Checking the public Case index</strong><small>Only server-approved public fields are requested.</small></div>
+      <div><strong>Checking the public Case index</strong><small>Looking for the latest public Case.</small></div>
     </div>
     <div class="osi-live-grid">
       <article class="osi-live-pane">
@@ -262,21 +262,21 @@
         </div>
       </article>
       <article class="osi-live-pane">
-        <header><div><span>Analyst Network</span><strong>Attributable work</strong></div><button type="button" onclick="osiNavigate('analysts')">Open network</button></header>
+        <header><div><span>Analyst Network</span><strong>Public profiles</strong></div><button type="button" onclick="osiNavigate('analysts')">Open network</button></header>
         <div class="osi-live-list" id="home-analyst-list" aria-live="polite" aria-busy="true">
-          <div class="osi-list-loading"><span aria-hidden="true"></span><p><strong>Loading public profiles</strong><small>No wallet identity is invented for this surface.</small></p></div>
+          <div class="osi-list-loading"><span aria-hidden="true"></span><p><strong>Loading public profiles</strong><small>Checking the analyst directory.</small></p></div>
         </div>
       </article>
     </div>
     <aside class="osi-proof-legend" aria-labelledby="osi-proof-legend-title">
-      <div class="osi-proof-legend-heading"><span>Proof labels</span><h3 id="osi-proof-legend-title">Different proof. Different claim.</h3><button type="button" onclick="osiNavigate('prooflog')">Open Proof Log</button></div>
+      <div class="osi-proof-legend-heading"><span>Proof labels</span><h3 id="osi-proof-legend-title">What each label confirms</h3><button type="button" onclick="osiNavigate('prooflog')">Open Proof Log</button></div>
       <div class="osi-proof-legend-items" data-osi-i18n-ui>
-        <div><span>Wallet</span><strong>Server-verified signature</strong><small>Never labeled on-chain.</small></div>
-        <div><span>Memo</span><strong>After confirmation</strong><small>Anchored only after the Memo transaction confirms.</small></div>
-        <div><span>SOL</span><strong>Only when verified</strong><small>Only when an eligible transfer confirms. Solscan opens only with a real transaction reference.</small></div>
+        <div><span>Wallet</span><strong>Server-verified signature</strong><small>A message signed by the wallet. No on-chain transaction.</small></div>
+        <div><span>Memo</span><strong>After confirmation</strong><small>A Solana transaction records the event.</small></div>
+        <div><span>SOL</span><strong>Verified transfer</strong><small>Only when an eligible transfer confirms and the sender, recipient and amount match.</small></div>
       </div>
     </aside>
-    <p class="osi-public-boundary"><strong>No custody.</strong> Every write keeps its wallet approval. Support never changes review, ranking, or governance.</p>
+    <p class="osi-public-boundary"><strong>No custody.</strong> You approve transfers in your wallet. Support never changes review, ranking, or governance.</p>
   </div>
 </section>
 <section class="sec" id="records-hero" data-view="records">
@@ -284,8 +284,8 @@
     <div class="cr-hero">
       <div class="cr-hero-copy">
         <h1 class="cr-title">Public Records</h1>
-        <p class="cr-sub">The archive of reviewed outcomes: exact published Case Report versions, published Wire Reports, and Cases that reached resolution or seal. Open investigations stay in the Field Office until they reach an outcome. Each Memo proof links to its Solana mainnet transaction.</p>
-        <p class="cr-boundary"><span>Records are process, not verdict. They stay challengeable and promise no legal certainty, recovery or custody.</span> <button class="cr-link" type="button" onclick="osiNavigate('methodology')">Read what OSI does not promise</button></p>
+        <p class="cr-sub">Browse published Case and Wire Reports, resolved Cases and sealed records. Follow open investigations in the Field Office.</p>
+        <p class="cr-boundary"><span>You can challenge a record. Publication does not establish guilt or guarantee recovery.</span> <button class="cr-link" type="button" onclick="osiNavigate('methodology')">How reviews work</button></p>
       </div>
       <div class="cr-legend">
         <h2 class="cr-legend-h">Reading a record</h2>
@@ -349,7 +349,7 @@
     <div class="lb-hero">
       <div class="sec-eyebrow">Public analyst roster</div>
       <h1 class="lb-title">Analyst Network</h1>
-      <p class="lb-sub">Wallet-linked analysts with server-derived status, attributable contributions, and inspectable proof history. Support never changes ordering, status, or review weight.</p>
+      <p class="lb-sub">Open a profile to see signed work, expertise and review history. Support never changes ordering, status, or review weight.</p>
       <div class="lb-trust-chips" aria-label="Analyst trust model">
         <span>Wallet-linked work</span>
         <span>Track record from signed work</span>
@@ -390,7 +390,7 @@
           <div class="lb-cap">Tier and weight are server-derived. A maintainer cannot type, select, or override either value.</div>
         </div>
         <div class="lb-card">
-          <h2 class="fd-h">How to earn a seat</h2>
+          <h2 class="fd-h">How to become an analyst</h2>
           <div class="lb-steps">
             <div class="lb-step"><span class="n">1</span><div><b>Create a wallet profile</b><span>Choose a unique handle and short public bio; the handle is required and permanent, expertise is optional.</span></div></div>
             <div class="lb-step"><span class="n">2</span><div><b>Submit work evidence</b><span>Each application version is signed and immutable.</span></div></div>
@@ -427,7 +427,7 @@
       <div class="pl-hero-copy">
         <div class="pl-kicker mono">OSI &gt; Proof Log</div>
         <h1 class="pl-title">Proof Log</h1>
-        <p class="pl-sub">Public provenance timeline with explicit labels for wallet signatures, confirmed Memos, verified SOL transfers, system events, and legacy references.</p>
+        <p class="pl-sub">Look up a Case, wallet or transaction to see who signed each action and how it was verified.</p>
         <div class="pl-chips" aria-label="Proof Log trust anchors">
           <span>Wallet verified</span>
           <span>Confirmed Memo</span>
@@ -460,7 +460,7 @@
     <div class="pl-console">
       <div class="pl-maincol">
         <div class="pl-toolbar">
-          <div class="rf-tabs pl-fils" id="pl-fils">
+          <div class="rf-tabs pl-fils" id="pl-fils" role="group" aria-label="Filter proof events">
             <button class="rf-tab active" data-f="all" type="button" aria-pressed="true" onclick="plFilter('all')">All</button>
             <button class="rf-tab" data-f="case" type="button" aria-pressed="false" onclick="plFilter('case')">Cases</button>
             <button class="rf-tab" data-f="report" type="button" aria-pressed="false" onclick="plFilter('report')">Reports</button>
@@ -469,7 +469,7 @@
             <button class="rf-tab" data-f="support" type="button" aria-pressed="false" onclick="plFilter('support')">Support</button>
             <button class="rf-tab" data-f="seal" type="button" aria-pressed="false" onclick="plFilter('seal')">Seals</button>
           </div>
-          <div class="pl-search-wrap"><input class="cr-search" id="pl-search" type="search" aria-label="Search the public Proof Log" placeholder="Search by wallet / case ID / tx hash" oninput="plSearch(this.value)"></div>
+          <div class="pl-search-wrap"><input class="cr-search" id="pl-search" type="search" aria-label="Search the public Proof Log" placeholder="Wallet, Case ID or transaction" oninput="plSearch(this.value)"></div>
         </div>
         <div id="pl-body"></div>
         <div class="fo-pager"><span class="fo-count mono" id="pl-count" aria-live="polite"></span><div class="fo-pnav" id="pl-pnav" role="navigation" aria-label="Proof log pages"></div></div>
@@ -547,7 +547,7 @@
   <div class="fr-context-note">Published Reports are inside their public Case detail. My Reports is your own private workspace. Public lists never reveal unpublished Report existence or private Case details.</div>
 </aside>
 <div class="fo-main">
-    <div class="vsub" aria-label="Field Office sections">
+    <div class="vsub" role="group" aria-label="Field Office sections">
       <button class="vsub-b active" type="button" data-fo-nav="cases" onclick="fieldMine(false)">Cases</button>
       <button class="vsub-b" type="button" data-fo-nav="resolutions" onclick="osiNavigateFieldStage('resolution_selection')">In resolution</button>
       <button class="vsub-b" type="button" data-fo-nav="challenges" onclick="osiNavigateFieldStage('challenge_active')">Under challenge</button>
@@ -567,7 +567,7 @@
     </div>
 
     <div class="fo-toolbar">
-      <div class="fo-search-wrap"><input class="fo-search" id="fo-search" type="search" aria-label="Search public Cases" placeholder="Search public Cases by reference, title, or summary" oninput="fieldSearch(this.value)"></div>
+      <div class="fo-search-wrap"><input class="fo-search" id="fo-search" type="search" aria-label="Search public Cases" placeholder="Case ID, title or summary" oninput="fieldSearch(this.value)"></div>
       <label class="fo-sel"><span class="fo-sel-l mono">Status</span>
         <select onchange="fieldFilter(this.value)" aria-label="Filter by status">
           <option value="all" selected>All</option>
@@ -779,7 +779,7 @@
       <div class="wire-hero-copy">
         <div class="wire-eyebrow" id="wire-eyebrow">Open intelligence</div>
         <h1 class="wire-title" id="wire-title">The Wire</h1>
-        <p class="wire-sub" id="wire-sub">Standalone findings filed by wallet authors. Each version stays private until someone other than its author publishes it after review.</p>
+        <p class="wire-sub" id="wire-sub">Read findings filed outside a Case. Submissions stay private until someone other than the author publishes them after review.</p>
         <div class="wire-actions"><button class="wire-cta" id="osi-wire-intake-action" type="button" disabled title="Checking native Wire intake availability" onclick="osiV2OpenWireForm()">Checking Wire intake</button> <button class="wire-cta secondary" id="osi-wire-queue-action" type="button" onclick="if(this.getAttribute('aria-disabled')!=='true')osiV2OpenWireQueue()" disabled title="Checking Wire review availability">Wire review queue</button><p class="wire-cta-note" id="osi-wire-cta-note" aria-live="polite"></p></div>
       </div>
       <div class="wire-steps">
@@ -1101,9 +1101,9 @@
     <div class="foot">
       <div>
         <div class="brand"><span class="dot"></span>OPEN SOLANA INTELLIGENCE</div>
-        <p>A public-good intelligence platform for attributable, wallet-signed, community-reviewed and challengeable records.</p>
+        <p>OSI helps people document Solana incidents, review evidence and challenge published findings.</p>
         <div class="disclaimer">
-          <b>Process, not automatic truth.</b> OSI does not promise guilt, legal certainty, recovery, custody or guaranteed payment. Verify the evidence and proof boundary before acting.
+          <b>Check the evidence.</b> A signed record documents an action. It cannot establish guilt or legal certainty. OSI holds no funds and guarantees neither recovery nor payment.
         </div>
       </div>
       <div class="links">

@@ -444,7 +444,7 @@ ok('truthful cold-start copy remains localized in Turkish',
 // many there are and links to the Field Office, where their work happens.
 ok('Public Records lists outcomes only and points open investigations to the Field Office',
   index.includes('<span>Published and sealed outcomes</span>')
-    && index.includes('The archive of reviewed outcomes: exact published Case Report versions, published Wire Reports, and Cases that reached resolution or seal. Open investigations stay in the Field Office until they reach an outcome.')
+    && index.includes('Browse published Case and Wire Reports, resolved Cases and sealed records. Follow open investigations in the Field Office.')
     && !index.includes('data-f="open"')
     && !index.includes('<span>Reviewed and sealed outcomes</span>')
     && recordsSource.includes('reports=reports.filter(crIsOutcome);')

@@ -50,6 +50,13 @@ function plMarkFilter(f){
   document.querySelectorAll('#pl-fils .rf-tab').forEach(function(b){ var active=b.dataset.f===f; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active?'true':'false'); });
 }
 function plSearch(v){ plState.q=(v||'').trim().toLowerCase(); plState.page=1; plPaint(); }
+function plClearFilters(){
+  var search=document.getElementById('pl-search');
+  if(search) search.value='';
+  plState.q='';
+  plFilter('all');
+  if(search) search.focus();
+}
 function plSetPage(p){
   plState.page=p|0; plPaint();
   var b=document.getElementById('pl-body'); if(b){ try{ b.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
@@ -501,13 +508,16 @@ function plPaint(){
   var totalPages=Math.max(1, Math.ceil(evs.length/PL_PER));
   if(plState.page>totalPages) plState.page=totalPages; if(plState.page<1) plState.page=1;
   var from=(plState.page-1)*PL_PER, page=evs.slice(from, from+PL_PER);
-  var emptyTitle = (src==='error'||src==='unavailable') ? 'Proof source unavailable.' : (all.length ? 'No matching proof events found.' : 'No proof events found yet.');
-  var emptyBody = (src==='error') ? 'Unable to load proof events right now.'
-    : (src==='unavailable' ? 'The proof source is not connected in this environment.'
-    : (all.length ? 'Try another filter or search term.' : 'Explicitly classified OSI proof events will appear here after they are recorded.'));
-  host.innerHTML = strip + (page.length
-    ? '<div class="pl-timeline">' + page.map(plTimelineCard).join('') + '</div>'
-    : '<div class="pl-empty"><h3>'+emptyTitle+'</h3><p>'+emptyBody+'</p></div>');
+  // The source strip already explains an unavailable or empty index.
+  // Offer a reset only when the reader filtered out actual receipts.
+  var results = '';
+  if(page.length){
+    results = '<div class="pl-timeline">' + page.map(plTimelineCard).join('') + '</div>';
+  }else if(all.length){
+    results = '<div class="pl-empty"><h3>No matching proof events found.</h3><p>Try another filter or search term.</p>'
+      + '<button class="cr-btn outline" type="button" onclick="plClearFilters()">'+escapeHtml(plT('Clear filters'))+'</button></div>';
+  }
+  host.innerHTML = strip + results;
   var cnt=document.getElementById('pl-count');
   if(cnt) cnt.textContent = evs.length ? plT(evs.length===1?'Showing {from}-{to} of {total} action':'Showing {from}-{to} of {total} actions',{from:from+1,to:from+page.length,total:evs.length}) : '';
   var pn=document.getElementById('pl-pnav');

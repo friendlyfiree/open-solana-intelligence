@@ -201,7 +201,7 @@
     // yet / 0 analysts" would state something the page never learned, so the
     // empty state below is reachable only after a successful empty answer.
     if(state.profilesError){
-      host.innerHTML='<div class="osi-activation-empty osi-activation-error" role="alert"><b>'+esc(t('Analyst directory unavailable'))+'</b><span>'+esc(t('The public analyst directory could not be read. No list is shown rather than an empty one. Retry in a moment.'))+'</span><button class="osi-empty-cta" type="button" data-analyst-directory-retry>'+esc(t('Retry'))+'</button></div>';
+      host.innerHTML='<div class="osi-activation-empty osi-activation-error" role="alert"><b>'+esc(t('Analyst directory unavailable'))+'</b><span>'+esc(t('Check your connection and try again in a moment.'))+'</span><button class="osi-empty-cta" type="button" data-analyst-directory-retry>'+esc(t('Retry'))+'</button></div>';
       var retry=host.querySelector('[data-analyst-directory-retry]');if(retry)retry.addEventListener('click',function(){loadPublicProfiles();});
       if(count)count.textContent='';
       return;

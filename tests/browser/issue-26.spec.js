@@ -1692,16 +1692,25 @@ test('launch readiness: public empty states are explanatory and contain no raw s
   await expect(page.locator('#case-records').getByRole('button', { name: 'Browse public Cases' })).toBeVisible();
   await page.evaluate(() => window.osiNavigate('prooflog'));
   await expect(page.locator('#pl-body')).toContainText(/No proof events|No matching proof/i);
+  await expect(page.locator('#pl-body .pl-empty, #pl-body .pl-strip-retry')).toHaveCount(0);
   expect(await page.locator('#main-content').innerText()).not.toMatch(/\b(?:undefined|NaN)\b/);
   expectCleanRuntime(page);
 });
 
 test('launch readiness: public read failures stay retryable, fail closed, and avoid raw errors', async ({ page }) => {
   await ready(page, { role: 'anonymous', publicFailure: true });
-  await expect(page.locator('#osi-home-live-state')).toContainText('No cached or invented Case data is shown');
+  await expect(page.locator('#osi-home-live-state')).toContainText('Check your connection and retry');
+  await expect(page.locator('#osi-home-live-state button')).toHaveText('Retry');
+  await expect(page.locator('#osi-home-live-state .osi-live-label, .osi-live-list .osi-public-row')).toHaveCount(0);
 
   await page.evaluate(() => window.osiNavigate('field'));
   await expect(page.locator('#field-cases')).toContainText('Public registry unavailable');
+  await page.evaluate(() => window.osiSetLanguage('tr'));
+  await expect(page.locator('#field-cases [role="alert"]')).toContainText('Bağlantınızı kontrol edip biraz sonra tekrar deneyin.');
+  await page.evaluate(() => window.osiSetLanguage('en'));
+  await page.evaluate(() => window.osiNavigate('prooflog'));
+  await expect(page.locator('#pl-body .pl-strip-retry')).toBeVisible();
+  await expect(page.locator('#pl-body .pl-empty')).toHaveCount(0);
   await page.evaluate(async () => {
     window.CASE_STUDIES = [];
     window.osiNavigate('wire');
@@ -3438,16 +3447,37 @@ test('user identity, analyst workspace and Operations gate use one accessible pr
 // the fixed column they used to sit in, and adding a counted-weight cell
 // squeezed the proof claim until it ended in an ellipsis. Both are geometry
 // regressions no text assertion can catch, so they are measured.
+test('Field Office keeps the public and personal tabs and reward labels on screen', async ({ page }) => {
+  await ready(page, { role: 'anonymous' });
+  await page.evaluate(() => window.osiNavigate('field'));
+  await expect(page.locator('#field-cases .osi-reward-chip').first()).toBeVisible();
+  for (const locale of ['en', 'tr']) {
+    await page.selectOption('#osi-language-select', locale);
+    for (const width of [320, 375, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      const tabs = page.locator('#field-view .vsub [data-fo-nav]:visible');
+      await expect(tabs).toHaveCount(6);
+      const clipped = await page.locator('#field-view .vsub, #field-cases .osi-v2-title, #field-cases .osi-reward-chip')
+        .evaluateAll(nodes => nodes.filter(n => n.scrollWidth > n.clientWidth + 1).map(n => n.className));
+      expect(clipped, locale + ' at ' + width).toEqual([]);
+    }
+  }
+  await page.locator('#field-view .vsub [data-fo-nav="reports"]').click();
+  await expect(page.locator('#field-view .vsub [data-fo-nav="reports"]')).toHaveAttribute('aria-current', 'true');
+  expectCleanRuntime(page);
+});
+
 test('the Proof Log states its proof claim in full and never collides tag with title', async ({ page }) => {
   await ready(page);
   await page.evaluate(() => window.osiNavigate('prooflog'));
   await expect(page.locator('#pl-body .plc').first()).toBeVisible();
-  for (const width of [1440, 1100, 900]) {
+  for (const width of [1440, 1100, 900, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(150);
     const faults = await page.evaluate(() => {
       const bad = [];
       document.querySelectorAll('#pl-body .plc-head').forEach((head) => {
+        if (head.scrollWidth > head.clientWidth + 1) bad.push('clipped header');
         const badge = head.querySelector('.plc-badge');
         const title = head.querySelector('.plc-title');
         if (!badge || !title) return;
@@ -5261,7 +5291,15 @@ test('Proof Log marks a partial source, pages with focus, and speaks Turkish whe
   await page.evaluate(() => window.osiSetLanguage('tr'));
   await expect(page.locator('#pl-body .pl-empty')).toContainText('Eşleşen kanıt olayı bulunamadı.');
   await expect(page.locator('#pl-body .pl-empty')).toContainText('Başka bir filtre veya arama terimi deneyin.');
-  await page.locator('#pl-fils [data-f="all"]').click();
+  await page.locator('#pl-search').fill('no-such-reference');
+  const clear = page.locator('#pl-body .pl-empty button');
+  await expect(clear).toHaveText('Filtreleri temizle');
+  await clear.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#pl-search')).toBeFocused();
+  await expect(page.locator('#pl-search')).toHaveValue('');
+  await expect(page.locator('#pl-fils [data-f="all"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#pl-body .pl-empty')).toHaveCount(0);
   await expect(page.locator('#pl-body')).toContainText('Karar: revizyon');
   await page.locator('#pl-body .plc-copy').first().click();
   await expect(page.locator('#stw-toast')).toContainText('Cüzdan kopyalandı.');

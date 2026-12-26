@@ -794,6 +794,8 @@ button {
 .osi-home-live-state > div,
 .osi-list-loading p {
   display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: 2px;
   margin: 0;
 }
@@ -805,7 +807,8 @@ button {
 
 .osi-home-live-state > button,
 .osi-list-loading > button {
-  min-height: 38px;
+  flex-shrink: 0;
+  min-height: 44px;
   margin-left: auto;
   padding: 0 12px;
   border: 1px solid var(--line-bright);
@@ -843,9 +846,8 @@ button {
 .osi-list-loading {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 16px;
-  padding: 34px;
+  padding: 20px;
 }
 
 .osi-list-loading > span {
@@ -859,9 +861,9 @@ button {
 
 .osi-public-row {
   display: grid;
-  grid-template-columns: minmax(120px, .35fr) minmax(0, 1.65fr) auto;
+  grid-template-columns: minmax(0, 15ch) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
   min-height: 78px;
   padding: 15px 20px;
   border-bottom: 1px solid var(--line);
@@ -883,14 +885,12 @@ button {
 .osi-public-row strong,
 .osi-public-row small {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .osi-public-row strong {
   color: var(--platinum);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -901,7 +901,7 @@ button {
 }
 
 .osi-public-row button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--line-bright);
   border-radius: 6px;
@@ -930,7 +930,7 @@ button {
 }
 
 .osi-home-hero {
-  min-height: clamp(690px, calc(100svh - var(--header-h)), 820px);
+  min-height: clamp(620px, calc(90svh - var(--header-h)), 760px);
   background: #090b10;
 }
 
@@ -1261,7 +1261,7 @@ button {
 
 .osi-home-route,
 .osi-home-live {
-  padding: clamp(82px, 8vw, 116px) 0;
+  padding: clamp(56px, 6vw, 88px) 0;
 }
 
 .osi-home-route {
@@ -1278,7 +1278,8 @@ button {
 }
 
 .osi-home h2 {
-  max-width: 18ch;
+  max-width: 26ch;
+  text-wrap: balance;
   color: var(--platinum);
   font-size: clamp(36px, 3.6vw, 52px);
   font-weight: 630;
@@ -1301,7 +1302,7 @@ button {
 .osi-route-card {
   position: relative;
   min-width: 0;
-  min-height: 388px;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1343,7 +1344,7 @@ button {
 
 .osi-route-art {
   position: relative;
-  height: 210px;
+  height: 174px;
   margin: 0 -18px 18px;
   overflow: hidden;
   border-bottom: 1px solid rgba(245, 240, 232, .1);
@@ -1486,6 +1487,7 @@ button {
 .osi-route-copy {
   display: grid;
   gap: 6px;
+  padding-bottom: 14px;
 }
 
 .osi-route-copy > span {
@@ -1507,13 +1509,13 @@ button {
 
 .osi-route-copy p {
   margin: 0;
-  color: var(--ink-faint);
-  font-size: 12px;
+  color: var(--ink-dim);
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .osi-route-card > button {
-  min-height: 42px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1521,31 +1523,30 @@ button {
   margin-top: auto;
   padding: 0 1px;
   border: 0;
-  border-bottom: 1px solid rgba(245, 240, 232, .22);
+  border-top: 1px solid var(--line);
   background: transparent;
-  color: var(--platinum);
+  color: var(--lamp);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 680;
   text-align: left;
   transition: border-color 150ms ease, color 150ms ease;
 }
 
-.osi-route-card > button span {
-  color: var(--lamp);
-  font-size: 17px;
-  transition: transform 150ms var(--ease-out);
+.osi-route-card > button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
 }
 
 .osi-route-card > button:hover,
 .osi-route-card > button:focus-visible {
-  border-bottom-color: var(--lamp);
-  color: #fffaf4;
-}
-
-.osi-route-card > button:hover span,
-.osi-route-card > button:focus-visible span {
-  transform: translate(2px, -2px);
+  border-top-color: var(--lamp);
+  color: var(--platinum);
 }
 
 .osi-home-live {
@@ -1577,13 +1578,14 @@ button {
 .osi-home-live-state strong,
 .osi-list-loading strong {
   color: var(--platinum);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .osi-home-live-state small,
 .osi-list-loading small {
-  color: var(--ink-faint);
-  font-size: 12.5px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .osi-live-grid {
@@ -1652,13 +1654,13 @@ button {
 }
 
 .osi-live-list {
-  min-height: 224px;
+  min-height: 124px;
   border: 0;
   background: transparent;
 }
 
-.osi-list-loading {
-  min-height: 224px;
+.osi-live-list[aria-busy="false"] .osi-list-loading > span {
+  display: none;
 }
 
 .osi-public-row {
@@ -2689,10 +2691,6 @@ footer > .wrap {
     gap: 48px;
   }
 
-  .osi-live-list {
-    min-height: 200px;
-  }
-
   .sec[data-view="field"] > .wrap {
     width: calc(100vw - 32px);
   }
@@ -2897,12 +2895,14 @@ footer > .wrap {
   }
 
   .osi-public-row {
-    grid-template-columns: 1fr auto;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 16px;
   }
 
-  .osi-public-row > span {
-    grid-column: 1 / -1;
+  .osi-public-row button {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 
   .osi-boundaries-layout ul {
@@ -3171,7 +3171,7 @@ footer > .wrap {
 
   .osi-hero-layout {
     gap: 32px;
-    padding: 74px 0 50px;
+    padding: 48px 0 40px;
   }
 
   .osi-hero-copy h1 {
@@ -3233,7 +3233,7 @@ footer > .wrap {
 
   .osi-home-route,
   .osi-home-live {
-    padding: 72px 0;
+    padding: 44px 0;
   }
 
   .osi-section-heading {
@@ -3242,7 +3242,7 @@ footer > .wrap {
   }
 
   .osi-home h2 {
-    font-size: clamp(34px, 10vw, 44px);
+    font-size: clamp(30px, 8vw, 40px);
   }
 
   .osi-route-gallery {
@@ -3250,15 +3250,50 @@ footer > .wrap {
   }
 
   .osi-route-card {
-    min-height: 340px;
+    display: grid;
+    grid-template-columns: clamp(84px, 24vw, 140px) minmax(0, 1fr);
+    column-gap: 14px;
+    min-height: 0;
+    padding: 0 14px 0 0;
   }
 
   .osi-route-art {
-    height: 188px;
+    grid-row: 1 / 3;
+    height: auto;
+    margin: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .osi-route-copy {
+    padding: 14px 0 12px;
+  }
+
+  .osi-route-copy h3 {
+    font-size: 18px;
   }
 
   .osi-live-pane > header {
-    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .osi-list-loading,
+  .osi-home-live-state {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .osi-list-loading p,
+  .osi-home-live-state > div {
+    flex: 1 1 190px;
+  }
+
+  .osi-list-loading > button,
+  .osi-home-live-state > button {
+    flex-grow: 1;
+    margin: 0;
   }
 
   .osi-proof-legend {
@@ -3432,10 +3467,6 @@ footer > .wrap {
     font-size: 13px;
   }
 
-  .osi-hero-layout {
-    padding-top: 66px;
-  }
-
   .osi-hero-copy .osi-kicker {
     font-size: 12px;
   }
@@ -3456,25 +3487,6 @@ footer > .wrap {
     font-size: 12px;
   }
 
-  .osi-route-art {
-    height: 174px;
-  }
-
-  .osi-live-pane > header {
-    display: grid;
-  }
-
-  .osi-live-pane > header button {
-    justify-self: start;
-  }
-
-  .osi-public-row {
-    grid-template-columns: 1fr;
-  }
-
-  .osi-public-row button {
-    justify-self: start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5628,22 +5640,53 @@ a.osi-proof-label[data-sas-badge] { min-height: 32px; display: inline-flex; alig
 #prooflog .plc-ref { font-family: var(--font-sans) !important; font-size: 13px !important; }
 #prooflog .plc-ref .plc-ref-link,
 #prooflog .plc-ref a { font-family: var(--font-mono); font-size: 12.5px; }
+@media (max-width: 820px) {
+  #prooflog .plc-head { grid-template-columns: minmax(0, 1fr); }
+  #prooflog .plc-badge,
+  #prooflog .plc-ref,
+  #prooflog .plc-ref-link {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 
-/* Field Office sub-navigation: the tab strip covers every width below the
- * docked rail (it used to vanish between 981 and 1279px), stays on one
- * scrollable row, and marks the current item in the lamp colour. */
+/* Keep personal sections discoverable below the docked rail breakpoint. */
 @media (max-width: 1279.98px) {
   #field-view .vsub {
     display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto;
+    flex-wrap: wrap !important;
+    overflow: visible;
     gap: 4px;
     margin-bottom: 16px;
     padding-bottom: 0;
-    scrollbar-width: none;
   }
-  #field-view .vsub::-webkit-scrollbar { display: none; }
   #field-view .vsub-b { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  #field-view .vsub {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #field-view .vsub-b {
+    justify-content: center;
+    padding: 6px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+  #field-view .field-review-nav { grid-column: 1 / -1; }
+}
+#field-view .fo-ops:empty { display: none; }
+#field-view .fo-toolbar { margin-bottom: 12px; }
+#field-view .fo-sel-l,
+#field-view .fo-search::placeholder,
+#prooflog #pl-search::placeholder { color: var(--ink-dim) !important; opacity: 1; }
+#prooflog .pl-empty button { margin-top: 16px; min-height: 44px; }
+#prooflog #pl-search { min-height: 44px; font-size: 14px; }
+@media (max-width: 820px) {
+  #prooflog #pl-search,
+  #field-view #fo-search { font-size: 16px; }
 }
 .vsub .vsub-b.active,
 .vsub .vsub-b[aria-current="true"] {
@@ -5655,6 +5698,7 @@ a.osi-proof-label[data-sas-badge] { min-height: 32px; display: inline-flex; alig
 /* Header cells share the row box exactly: same gap, same inline padding and
  * the same 1px side border, so every label sits over its column. */
 #field-view .osi-v2-head {
+  color: var(--ink-dim);
   column-gap: 12px !important;
   padding-left: 16px !important;
   padding-right: 16px !important;
@@ -5674,6 +5718,14 @@ a.osi-proof-label[data-sas-badge] { min-height: 32px; display: inline-flex; alig
 #field-view .fo-pnav .fo-pg[disabled] { opacity: .45; cursor: not-allowed; }
 
 /* Reward chip tones follow the money-honesty rule: only a verified payment is green. */
+#field-cases .osi-reward-chip {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: normal;
+}
 .osi-reward-chip[data-tone] { border: 1px solid var(--line-bright) !important; background: transparent !important; color: var(--ink-dim) !important; }
 .osi-reward-chip[data-tone="lamp"] { border-color: var(--lamp-line, rgba(255,176,32,.42)) !important; color: var(--lamp) !important; }
 .osi-reward-chip[data-tone="signal"] { border-color: rgba(255,77,95,.42) !important; color: var(--signal, #ff4d5f) !important; }
@@ -5722,8 +5774,13 @@ a.osi-proof-label[data-sas-badge] { min-height: 32px; display: inline-flex; alig
 /* Phones: the Field Office uses the same 16px gutter as every other page. */
 @media (max-width: 720px) {
   .sec[data-view="field"] > .wrap { width: auto !important; margin-inline: 0 !important; padding-inline: 16px !important; }
-  #field-view .osi-stat { min-width: 0; }
-  #field-view .osi-stat span { white-space: normal; }
+  #field-view .osi-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 8px;
+  }
+  #field-view .osi-stat span { white-space: normal; overflow-wrap: anywhere; flex: 1; }
 }
 
 /* Toolbar labels, counts and column headers are interface text: sans, not mono. */

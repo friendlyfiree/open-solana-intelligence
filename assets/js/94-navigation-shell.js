@@ -513,7 +513,7 @@
     host.appendChild(mark);
     var copy = make('div');
     copy.appendChild(make('strong', '', 'Public Case index unavailable'));
-    copy.appendChild(make('small', '', 'No cached or invented Case data is shown.'));
+    copy.appendChild(make('small', '', 'Check your connection and retry to load the latest Cases.'));
     host.appendChild(copy);
     var retry = make('button', '', 'Retry');
     retry.type = 'button';
@@ -573,7 +573,7 @@
     icon.setAttribute('aria-hidden', 'true');
     var copy = make('p');
     copy.appendChild(make('strong', '', 'Analyst directory unavailable'));
-    copy.appendChild(make('small', '', 'No cached or invented analyst identity is shown.'));
+    copy.appendChild(make('small', '', 'Retry to load public profiles.'));
     empty.appendChild(icon);
     empty.appendChild(copy);
     empty.appendChild(rowButton('Retry', loadHomeData));
@@ -592,7 +592,7 @@
       icon.setAttribute('aria-hidden', 'true');
       var copy = make('p');
       copy.appendChild(make('strong', '', 'No sealed public records are listed'));
-      copy.appendChild(make('small', '', 'Public Records holds sealed outcomes only. Open public Cases and their published Reports are in the Field Office. OSI does not substitute example records for an empty public index.'));
+      copy.appendChild(make('small', '', 'You can still read published Reports in the archive or follow open Cases in the Field Office.'));
       empty.appendChild(icon);
       empty.appendChild(copy);
       empty.appendChild(rowButton('Browse public Cases', function () { navigate('field', { focus: false }); }));
@@ -646,6 +646,7 @@
         renderRecords(cases);
       })
       .catch(function () {
+        homeCache.cases = null;
         renderHomeCasesError();
         renderRecordsError();
       });
@@ -654,7 +655,10 @@
         homeCache.analysts = Array.isArray(result.analysts) ? result.analysts : [];
         renderAnalysts(homeCache.analysts);
       })
-      .catch(renderAnalystError);
+      .catch(function () {
+        homeCache.analysts = null;
+        renderAnalystError();
+      });
     return Promise.allSettled([caseRequest, analystRequest]);
   }
 

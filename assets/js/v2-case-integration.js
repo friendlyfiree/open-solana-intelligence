@@ -626,10 +626,10 @@
   function syncFieldControls(mode){
     var search=document.getElementById('fo-search');
     if(search){
-      var placeholder=mode==='mine'?'Search my Cases by reference, title, or summary'
-        :mode==='review'?'Search review tasks by reference or title'
-        :mode==='challenges'?'Search my challenges by reference'
-        :'Search public Cases by reference, title, or summary';
+      var placeholder=mode==='mine'?'My Cases by ID, title or summary'
+        :mode==='review'?'Review ID or title'
+        :mode==='challenges'?'Challenge ID'
+        :'Case ID, title or summary';
       var label=mode==='mine'?'Search my Cases':mode==='review'?'Search review tasks':mode==='challenges'?'Search my challenges':'Search public Cases';
       search.setAttribute('placeholder',placeholder);
       search.setAttribute('aria-label',label);
@@ -1200,7 +1200,9 @@
       clearListChrome();
       if(host){
         host.removeAttribute('aria-busy');host.removeAttribute('data-drawn-mode');
-        host.innerHTML='<div class="osi-v2-empty osi-v2-error"><b>'+esc(t('Public registry unavailable'))+'</b><span>'+esc(userError(error))+'</span><button class="osi-action" type="button" data-registry-retry>'+esc(t('Retry'))+'</button></div>';
+        // A failed public read says nothing about Solana RPC or the wallet.
+        var reason=error && error.message==='rate_limited' ? userError(error) : t('Check your connection and try again in a moment.');
+        host.innerHTML='<div class="osi-v2-empty osi-v2-error" role="alert"><b>'+esc(t('Public registry unavailable'))+'</b><span>'+esc(reason)+'</span><button class="osi-action" type="button" data-registry-retry>'+esc(t('Retry'))+'</button></div>';
         var retry=host.querySelector('[data-registry-retry]');
         if(retry)retry.addEventListener('click',function(){if(typeof window.osiPublicReadInvalidate==='function')window.osiPublicReadInvalidate();loadPublicCases();});
       }
