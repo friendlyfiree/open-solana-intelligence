@@ -202,7 +202,7 @@ a.osi-proof-label[data-sas-badge]:hover,a.osi-proof-label[data-sas-badge]:focus-
 .osi-quorum-track i{display:block;height:100%;max-width:100%;background:var(--cyan)}
 .osi-governance-timeline{display:grid;gap:8px;margin:12px 0}
 .osi-governance-event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;border-left:2px solid var(--cyan);padding:10px 12px;background:rgba(3,7,14,.34)}
-.osi-governance-event .osi-proof-label{grid-column:2;grid-row:1/3;text-align:right;max-width:230px;white-space:normal;overflow-wrap:anywhere}
+.osi-governance-event>.osi-proof-label{grid-column:2;grid-row:1;align-self:start;text-align:right}
 .osi-governance-event p{grid-column:1;margin:0!important;font-size:12px!important;line-height:1.5!important}
 .osi-governance-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
 .osi-challenge-list{display:grid;gap:14px}
@@ -281,8 +281,8 @@ body.osi-case-open{overflow:hidden}
   .osi-action-help{width:100%;max-width:none}
   .osi-case-meta{grid-template-columns:1fr}
   .osi-governance-mini,.osi-resolution-primary{align-items:flex-start;flex-direction:column}
-  .osi-governance-event{grid-template-columns:1fr}
-  .osi-governance-event .osi-proof-label{grid-column:1;grid-row:auto;text-align:left;max-width:none}
+  .osi-governance-event{grid-template-columns:minmax(0,1fr)}
+  .osi-governance-event>.osi-proof-label{grid-column:1;grid-row:2;justify-self:start;text-align:left}
   .osi-quorum>div:first-child{flex-direction:column;gap:4px}
   .osi-review-task{grid-template-columns:1fr}
   .osi-review-task dl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -388,7 +388,7 @@ body.osi-case-open{overflow:hidden}
    wallet, so the handle leads and the shortened wallet follows it; the full
    address is always in the title attribute. When the directory has the wallet
    the whole identity is a control that opens that analyst's public profile. */
-.osi-review-actor{display:inline-flex;align-items:baseline;gap:7px;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left}
+.osi-review-actor{display:inline-flex;max-width:100%;flex-wrap:wrap;align-items:baseline;gap:2px 7px;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left}
 .osi-review-actor-link{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(139,150,184,.45);text-underline-offset:3px}
 .osi-review-actor-link:hover,.osi-review-actor-link:focus-visible{color:var(--cyan);text-decoration-color:var(--cyan);outline:0}
 .osi-review-wallet{color:var(--ink-faint);font-size:12.5px;font-weight:500}
@@ -474,7 +474,7 @@ body.osi-case-open{overflow:hidden}
 
 /* Proof labels pair tone with a shape: a filled dot for chain proof, a
    ring for a wallet signature, a dashed ring for system and legacy rows. */
-#osi-case-drawer .osi-proof-label:not([data-sas-badge]):not([data-sas-authority]){display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#osi-case-drawer .osi-proof-label:not([data-sas-badge]):not([data-sas-authority]){display:inline-flex;align-items:center;gap:7px;white-space:normal;overflow-wrap:anywhere}
 #osi-case-drawer .osi-proof-label:not([data-sas-badge]):not([data-sas-authority])::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
 #osi-case-drawer .osi-proof-label.chain:not([data-sas-badge])::before{background:currentColor}
 #osi-case-drawer .osi-proof-label.system::before,#osi-case-drawer .osi-proof-label.legacy::before{border-style:dashed}
@@ -541,9 +541,8 @@ a.osi-proof-label[data-sas-badge="verified"]::after{content:"";position:absolute
 #osi-case-drawer .osi-form-status{font:500 13px/1.5 var(--font-sans)}
 #osi-case-drawer .osi-form-status.success{color:var(--ink)}
 
-/* A review in a governance timeline: who and what on the first line with
-   the proof type beside it, then the facts and the rationale at full width. */
-#osi-case-drawer .osi-governance-event .osi-proof-label{grid-column:2;grid-row:1;align-self:start;max-width:none}
+/* Facts and rationale span the review whether the proof fits beside the
+   decision or sits on its own line. */
 #osi-case-drawer .osi-governance-event>p{grid-column:1/-1}
 #osi-case-drawer .osi-governance-event .osi-proof-meta>span,#osi-case-drawer .osi-governance-event .osi-proof-meta>time{color:var(--ink-dim);font-size:13px}
 #osi-case-drawer .osi-governance-event .osi-proof-meta>.osi-sep{margin:0 7px;color:var(--ink-faint)}
@@ -675,7 +674,7 @@ a.osi-proof-label[data-sas-badge="verified"]::after{content:"";position:absolute
   .osi-payment-review-card .osi-payment-actions>*{flex:1 1 auto}
   .osi-action-group{display:flex;flex:1 1 100%}
   .osi-action-group>.osi-action{flex:1 1 0}
-  #osi-case-drawer .osi-case-actions .osi-action{padding-inline:10px;font-size:13.5px;white-space:nowrap}
+  #osi-case-drawer .osi-case-actions .osi-action{padding-inline:10px;font-size:13.5px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:center}
 }
 /* A challenge record is already the second surface level, so its empty
    review state is a quiet line rather than a third nested card. */

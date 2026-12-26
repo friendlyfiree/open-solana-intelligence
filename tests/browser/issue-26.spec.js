@@ -3540,6 +3540,40 @@ test('the Case drawer marks its tab strip when the tabs overflow', async ({ page
   expectCleanRuntime(page);
 });
 
+test('mobile Case reviews keep the active tab, decisions and action labels readable in both languages', async ({ page }) => {
+  await ready(page, { role: 'anonymous' });
+  await page.evaluate((ref) => window.osiV2OpenCase(ref), CASE_REF);
+  const tabs = page.locator('#osi-case-tabs');
+  const resolution = tabs.locator('[data-tab="resolution"]');
+  const actions = page.locator('#osi-case-actions .osi-action');
+  const review = page.locator('#osi-case-content .osi-governance-event').first();
+
+  for (const language of ['en', 'tr']) {
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await page.evaluate((lang) => window.osiSetLanguage(lang), language);
+    await resolution.click();
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      // Check before interacting with the strip. A click would scroll the tab into view.
+      await expect(tabs.locator('[aria-selected="true"]')).toBeInViewport({ ratio: 0.99 });
+      for (const tab of [resolution, tabs.locator('[data-tab="challenges"]')]) {
+        await tab.click();
+        await expect(review.locator('> .osi-proof-label')).toBeVisible();
+        const layout = await review.evaluate((row) => ({
+          width: row.clientWidth,
+          decision: row.querySelector('b').clientWidth,
+          rationale: row.querySelector('p[data-osi-user-content]').clientWidth,
+        }));
+        expect(layout.decision).toBeGreaterThan(layout.width * 0.9);
+        expect(layout.rationale).toBeGreaterThan(layout.width * 0.9);
+        await expect(actions.first()).toBeVisible();
+        expect(await actions.evaluateAll((buttons) => buttons.every((b) => b.scrollWidth <= b.clientWidth + 1))).toBe(true);
+      }
+    }
+  }
+  expectCleanRuntime(page);
+});
+
 // Every failing SAS state renders as a bordered chip. The verified state is the
 // only one that is also a link to the explanation, so it used to inherit the
 // plain underlined link treatment: the single state meaning "review authority

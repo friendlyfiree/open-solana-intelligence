@@ -1939,6 +1939,7 @@
   // centred where the strip scrolls, so the tabs on both sides stay visible.
   function revealActiveTab(host){
     var selected=host&&host.querySelector('[aria-selected="true"]');if(!selected)return;
+    host.__osiTabWidth=host.clientWidth;
     var overflow=host.scrollWidth>host.clientWidth+1;if(!overflow)return;
     var left=selected.offsetLeft-(host.clientWidth-selected.offsetWidth)/2;
     host.scrollLeft=Math.max(0,Math.min(left,host.scrollWidth-host.clientWidth));
@@ -3607,7 +3608,13 @@
     var tab=go.getAttribute('data-case-goto');
     if(visibleTabs().some(function(row){return row[0]===tab;})){selectTab(tab);var target=document.querySelector('#osi-case-tabs [data-tab="'+tab+'"]');if(target)target.focus();}
   });
-  window.addEventListener('resize',function(){syncTabOverflow();});
+  window.addEventListener('resize',function(){
+    var host=document.getElementById('osi-case-tabs');
+    if(!host||host.hidden)return;
+    // A height-only resize (e.g. a soft keyboard) should preserve manual scrolling.
+    if(host.clientWidth!==host.__osiTabWidth)revealActiveTab(host);
+    syncTabOverflow(host);
+  });
   window.osiV2ComposeReview=composeReview;
   window.osiV2AnchorOpen=anchorOpen;
   window.osiV2AnchorCaseRejection=anchorCaseRejection;
