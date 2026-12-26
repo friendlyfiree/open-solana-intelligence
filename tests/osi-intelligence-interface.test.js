@@ -99,7 +99,9 @@ ok(/id="maintainerAccessMenu"[^>]*style="display:none"[^>]*data-action-contract=
 
 ok(shell.includes("op: 'list_public_cases'") && shell.includes("op: 'list_public_profiles'"), 'homepage reads only dedicated public endpoints');
 ok(!/(details_private|summary_private|restricted_detail|private_note)/.test(shell), 'homepage bundle does not request or render restricted fields');
-ok(shell.includes('No cached or invented Case data is shown') && shell.includes('No cached or invented analyst identity is shown'), 'failure states never substitute invented data');
+ok(shell.includes('homeCache.cases = null;') && shell.includes('homeCache.analysts = null;')
+  && shell.includes('renderHomeCasesError();') && shell.includes('renderAnalystError();'),
+  'a failed public read clears the lists used to redraw Home after a language switch');
 ok(shell.includes("event.key === 'Escape'") && shell.includes("event.key !== 'Tab'"), 'menus implement Escape and mobile focus trapping');
 ok(shell.includes('window.addEventListener(\'popstate\'') && shell.includes('window.history.pushState'), 'navigation supports browser history');
 ok(signal.includes('requestAnimationFrame') && signal.includes('IntersectionObserver'), 'signal motion is frame-throttled and viewport-scoped');

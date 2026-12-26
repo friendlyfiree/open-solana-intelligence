@@ -66,9 +66,9 @@ ok('the selector retains a 40 pixel touch target on mobile',
   css.includes('.osi-language-control select {')
     && css.includes('min-height: 40px'));
 ok('Turkish safety copy preserves OSI process boundaries',
-  i18n.includes('Otomatik gerçeklik kararı değil, süreç.')
+  i18n.includes('İmzalı kayıt, yapılan işlemi belgeler. Suçluluğu kanıtlamaz ve hukuki kesinlik sağlamaz.')
     && i18n.includes('Hukuki tavsiye değildir.')
-    && i18n.includes('Varlık saklama yok'));
+    && i18n.includes('OSI fon tutmaz, ödeme veya fon kurtarma garantisi vermez.'));
 ok('Turkish covers the new payment, SAS and private AI operations controls',
   i18n.includes("'Review exact mainnet transfer': 'Kesin mainnet transferini inceleyin'")
     && i18n.includes("'Pay with Solana Pay': 'Solana Pay ile öde'")
